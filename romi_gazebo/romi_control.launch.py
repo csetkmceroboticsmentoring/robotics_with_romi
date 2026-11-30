@@ -16,11 +16,13 @@ def generate_launch_description():
     # Get package directories
     pkg_ros_gz_sim = get_package_share_directory('ros_gz_sim')
     
-    # Get the path to the SDF file
+    # Resolve world SDF next to this launch file (works in docker or host)
+    gazebo_dir = os.path.dirname(os.path.realpath(__file__))
     sdf_file = os.path.join(
-        '/ros2_ws/exploration/romi_robot_demos/romi_gazebo',
-        'tugbot_depot.sdf',
-        #'romi_world.sdf'
+        gazebo_dir,
+        #'tugbot_depot.sdf',
+        #'romi_world.sdf',
+        'aruco_field.sdf',
     )
     
     # Launch Gazebo with the world file (similar to working example)

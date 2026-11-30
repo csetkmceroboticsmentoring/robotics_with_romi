@@ -1,0 +1,16 @@
+# Ground truth for the markers in aruco_field.sdf.
+# Frame: field center, +X east, +Y north, +Z up. Units are meters and radians.
+# normal points from the marker into the field.
+dictionary: DICT_4X4_50
+marker_size_m: 0.18
+markers:
+  - {id: 0, wall: south, position: [-1.6, -1.5, 0.20], normal: [0, 1, 0]}
+  - {id: 1, wall: south, position: [0.0, -1.5, 0.20], normal: [0, 1, 0]}
+  - {id: 2, wall: south, position: [1.6, -1.5, 0.20], normal: [0, 1, 0]}
+  - {id: 3, wall: north, position: [-1.6, 1.5, 0.20], normal: [0, -1, 0]}
+  - {id: 4, wall: north, position: [0.0, 1.5, 0.20], normal: [0, -1, 0]}
+  - {id: 5, wall: north, position: [1.6, 1.5, 0.20], normal: [0, -1, 0]}
+  - {id: 6, wall: west, position: [-2.5, -0.6, 0.20], normal: [1, 0, 0]}
+  - {id: 7, wall: west, position: [-2.5, 0.6, 0.20], normal: [1, 0, 0]}
+  - {id: 8, wall: east, position: [2.5, -0.6, 0.20], normal: [-1, 0, 0]}
+  - {id: 9, wall: east, position: [2.5, 0.6, 0.20], normal: [-1, 0, 0]}
