@@ -1,4 +1,4 @@
-# Cross-compile for 64-bit ARM
+# Cross-compile for Raspberry Pi on WSL or Linux
 
 These steps target a Raspberry Pi running **64-bit Raspberry Pi OS** (`aarch64`). That includes Zero 2W, Pi 4, and Pi 5. The compiler is `aarch64-linux-gnu`. Set `PI` to the board login before running the scripts:
 
@@ -12,7 +12,18 @@ Example: `PI=prems@zero2w`
 
 Libraries are copied from the target Pi into `~/rpi-sysroot`, and the compiler links against that tree. The sysroot has to come from the Pi you are building for, because glibc and other libraries follow that OS image. Build on WSL or Linux.
 
-Compiling on the PC is faster and uses the PC's CPU and memory. A native C++ or Qt build on a Raspberry Pi is slow. A Zero 2W also has only 512 MB of RAM, so those builds can run out of memory. The Pi only receives the finished binary.
+## Why cross-compile
+
+The build runs on the WSL or Linux host. The finished binary still matches the Pi.
+
+- **Faster compiles.** The host CPU and memory are much stronger than a Pi, especially a Zero 2W.
+- **Fewer out-of-memory failures.** A native C++ or Qt build on a 512 MB Zero 2W can run out of RAM. The host does that work instead.
+- **The Pi stays free.** The board can keep running the robot or other programs while the host builds the next binary.
+- **The binary still matches the Pi.** `--sysroot` and `~/rpi-sysroot` link against the same glibc and libraries that are installed on that Pi OS image.
+- **The Pi needs less software.** After the sysroot is copied, the board only needs the runtime libraries to run the program. The compiler, CMake, and headers can stay on the host.
+- **One host can build for the board.** Edit and compile on WSL or Linux, then copy the binary over with `scp`.
+- **Source stays off the Pi.** Only the finished binary is copied to the board. Each developer can build on their own host and deploy the same way, which keeps team work simpler.
+- **Rebuilds stay cheap.** After the first sysroot sync, `rsync` copies only changed headers and libraries.
 
 The project directory on this PC is:
 
