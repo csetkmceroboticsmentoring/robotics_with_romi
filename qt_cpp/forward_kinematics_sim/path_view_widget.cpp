@@ -7,11 +7,6 @@
 #include <array>
 #include <cstdlib>
 
-#ifdef _WIN32
-#include <Xinput.h> // Include the XInput header
-#pragma comment(lib, "Xinput.lib")
-#endif
-
 using Eigen::Vector2f;
 using Eigen::Matrix3f;
 
@@ -103,6 +98,10 @@ PathViewWidget::PathViewWidget(QWidget* parent)
   control_widget->hide();
 }
 
+PathViewWidget::~PathViewWidget() {
+  delete gamepad;
+}
+
 void PathViewWidget::initBackground() {
   // Create a grid with vertical and horizontal lines
   // Grid spans from -1 to +1 in both directions
@@ -188,7 +187,7 @@ void PathViewWidget::initializeGL() {
                                 this, data);
 
   timer = new QTimer(this);
-  gamepad = new QGamepad(0, this);
+  gamepad = new Gamepad();
 
   connect(timer, SIGNAL(timeout()), this, SLOT(timeout()));
   timer->setInterval(25);
@@ -291,24 +290,8 @@ void PathViewWidget::keyPressEvent(QKeyEvent* event) {
 }
 
 void PathViewWidget::getGamePadInputs(float& axis_left_y, float& axis_right_x) {
-#ifdef _WIN32
-  XINPUT_STATE state;
-  ZeroMemory(&state, sizeof(XINPUT_STATE)); // Initialize state to zeros
-
-  // Get the state of the controller
-  DWORD result = XInputGetState(0, &state);
-
-  if (result == ERROR_SUCCESS) {
-    axis_left_y = static_cast<float>(state.Gamepad.sThumbLY) / static_cast<float>(std::numeric_limits<short>::max());
-    axis_right_x = -static_cast<float>(state.Gamepad.sThumbRX) / static_cast<float>(std::numeric_limits<short>::max());
-    // qDebug() << axis_left_y << ", " << axis_right_x;
-  } else {
-    qDebug() << "Gamepad not found: " << result;
-  }
-#else
-  axis_left_y = gamepad->axisLeftY();
-  axis_right_x = gamepad->axisRightX();
-#endif
+  axis_left_y = gamepad ? gamepad->axisLeftY() : 0.0f;
+  axis_right_x = gamepad ? gamepad->axisRightX() : 0.0f;
 }
 
 bool PathViewWidget::isGamepadConnected() const {
@@ -316,6 +299,10 @@ bool PathViewWidget::isGamepadConnected() const {
 }
 
 void PathViewWidget::timeout() {
+  if (gamepad) {
+    gamepad->poll();
+  }
+
   // Show/hide control widget based on gamepad connection
   const bool has_gamepad = isGamepadConnected();
   if (control_widget) {

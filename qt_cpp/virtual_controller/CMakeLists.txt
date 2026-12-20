@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8.2)
+cmake_minimum_required(VERSION 3.16)
 
 project(virtual_controller)
 
@@ -7,7 +7,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_CXX_STANDARD 17)
 
 # Find the QtWidgets library
-find_package(Qt5 COMPONENTS Core Widgets REQUIRED)
+find_package(Qt6 COMPONENTS Core Widgets REQUIRED)
 
 # Create library
 add_library(virtual_controller STATIC
@@ -20,8 +20,8 @@ target_include_directories(virtual_controller
                            PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(virtual_controller 
                       PUBLIC 
-                      Qt5::Core 
-                      Qt5::Widgets)
+                      Qt6::Core 
+                      Qt6::Widgets)
 
 add_executable(test_joystick test_joystick.cpp)
 target_link_libraries(test_joystick virtual_controller)

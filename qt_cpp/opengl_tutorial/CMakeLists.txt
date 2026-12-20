@@ -1,17 +1,20 @@
-cmake_minimum_required(VERSION 3.8.2)
+cmake_minimum_required(VERSION 3.16)
 project(opengl_tutorial LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
 
 # Sibling directory: qt_cpp/helper_opengl
 set(HELPER_OPENGL_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../helper_opengl CACHE INTERNAL "")
 
-find_package(Qt5 COMPONENTS Core Widgets OpenGL REQUIRED)
+find_package(Qt6 COMPONENTS Core Widgets OpenGL OpenGLWidgets REQUIRED)
 find_package(Eigen3 3.3 REQUIRED NO_MODULE)
 
 # Build the library lessons link against (must be before lesson targets).
-add_subdirectory(${HELPER_OPENGL_DIR} ${CMAKE_BINARY_DIR}/helper_opengl)
+# Skip when the parent qt_cpp build already added helper_opengl.
+if(NOT TARGET helper_opengl)
+  add_subdirectory(${HELPER_OPENGL_DIR} ${CMAKE_BINARY_DIR}/helper_opengl)
+endif()
 
 add_subdirectory(01_hello_triangle)
 add_subdirectory(02_vertex_colors)

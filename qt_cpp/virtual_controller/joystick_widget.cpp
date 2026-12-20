@@ -85,14 +85,14 @@ void JoystickWidget::paintEvent(QPaintEvent* event) {
 void JoystickWidget::mousePressEvent(QMouseEvent* event) {
   if (event->button() == Qt::LeftButton) {
     is_dragging = true;
-    updateValueFromMouse(event->pos());
+    updateValueFromMouse(event->position().toPoint());
     update();
   }
 }
 
 void JoystickWidget::mouseMoveEvent(QMouseEvent* event) {
   if (is_dragging) {
-    updateValueFromMouse(event->pos());
+    updateValueFromMouse(event->position().toPoint());
   }
 }
 
@@ -168,10 +168,10 @@ bool JoystickWidget::event(QEvent* event) {
     case QEvent::TouchUpdate:
     case QEvent::TouchEnd: {
       QTouchEvent* touch_event = static_cast<QTouchEvent*>(event);
-      const QList<QTouchEvent::TouchPoint>& touch_points = touch_event->touchPoints();
-      
-      for (const QTouchEvent::TouchPoint& touch_point : touch_points) {
-        const QPointF pos = touch_point.pos();
+      const QList<QEventPoint>& touch_points = touch_event->points();
+
+      for (const QEventPoint& touch_point : touch_points) {
+        const QPointF pos = touch_point.position();
         const QRectF widget_rect = rect();
         
         // Check if touch is within this widget

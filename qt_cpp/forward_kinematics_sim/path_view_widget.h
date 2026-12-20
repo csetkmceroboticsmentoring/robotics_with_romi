@@ -5,10 +5,11 @@
 #include <QMutex>
 #include <QQueue>
 #include <QTimer>
-#include <QGamepad>
 #include <QResizeEvent>
 #include <QOpenGLWidget>
 #include <QOpenGLFunctions>
+
+#include "gamepad.h"
 
 #include "./../helper_opengl/buffer.h"
 #include "./../helper_opengl/texture.h"
@@ -27,6 +28,7 @@ class PathViewWidget : public QOpenGLWidget, private QOpenGLFunctions {
   Q_OBJECT
 public:
   PathViewWidget(QWidget* parent);
+  ~PathViewWidget() override;
 
   // Check if gamepad is connected
   bool isGamepadConnected() const;
@@ -67,7 +69,7 @@ private:
   WheelWithEncoder right_wheel;
 
   QTimer* timer = nullptr;
-  QGamepad* gamepad = nullptr;
+  Gamepad* gamepad = nullptr;
   ControlWidget* control_widget = nullptr;
 
   // Current state as per odometry.

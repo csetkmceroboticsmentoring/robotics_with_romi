@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8.2)
+cmake_minimum_required(VERSION 3.16)
 
 project(forward_kinematics_sim)
 
@@ -15,12 +15,14 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
 
 # Find the QtWidgets library
-find_package(Qt5 COMPONENTS Core Widgets Gamepad REQUIRED)
+find_package(Qt6 COMPONENTS Core Widgets OpenGL OpenGLWidgets REQUIRED)
 find_package (Eigen3 3.3 REQUIRED NO_MODULE)
 
 add_executable(forward_kinematics_sim
 	             path_view_widget.h 
 	             path_view_widget.cpp
+	             gamepad.h
+	             gamepad.cpp
 	             main_dlg.ui
 	             main_dlg.h
 	             main_dlg.cpp
@@ -28,9 +30,9 @@ add_executable(forward_kinematics_sim
                resources.qrc)
 target_include_directories(forward_kinematics_sim PRIVATE .)
 target_link_libraries(forward_kinematics_sim 
-                      Qt5::Core 
-                      Qt5::Widgets 
-                      Qt5::Gamepad 
+                      Qt6::Core 
+                      Qt6::Widgets
+                      Qt6::OpenGLWidgets
                       helper_opengl 
                       virtual_controller 
                       robot_sim_models)

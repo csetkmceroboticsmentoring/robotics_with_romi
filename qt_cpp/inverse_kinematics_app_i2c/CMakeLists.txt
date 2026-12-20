@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8.2)
+cmake_minimum_required(VERSION 3.16)
 
 project(inverse_kinematics_app_i2c)
 
@@ -9,13 +9,13 @@ project(inverse_kinematics_app_i2c)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
 
 # Add a compiler flag
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
 
 # Find the QtWidgets library
-find_package(Qt5 COMPONENTS Network Widgets REQUIRED)
+find_package(Qt6 COMPONENTS Network Widgets REQUIRED)
 find_package (Eigen3 3.3 REQUIRED NO_MODULE)
 
 add_executable(inverse_kinematics_app_i2c 
@@ -27,4 +27,4 @@ add_executable(inverse_kinematics_app_i2c
 	             i2c_slave.h
 	             i2c_slave.cpp
 	             cmd_response.h)
-target_link_libraries(inverse_kinematics_app_i2c Qt5::Network Qt5::Core Eigen3::Eigen)
+target_link_libraries(inverse_kinematics_app_i2c Qt6::Network Qt6::Core Eigen3::Eigen)

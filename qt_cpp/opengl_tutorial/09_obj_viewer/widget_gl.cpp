@@ -182,13 +182,13 @@ Vector3f WidgetGL::screenCoordToVector(const int x, const int y) {
 
 void WidgetGL::mousePressEvent(QMouseEvent *event) {
   if (event->buttons() & Qt::LeftButton) {
-    v1 = screenCoordToVector(event->x(), event->y());
+    v1 = screenCoordToVector(event->position().x(), event->position().y());
   }
 }
 
 void WidgetGL::mouseMoveEvent(QMouseEvent* event) {
   if (event->buttons() & Qt::LeftButton) {
-    v2 = screenCoordToVector(event->x(), event->y());
+    v2 = screenCoordToVector(event->position().x(), event->position().y());
     const float angle = std::acos(v1.dot(v2));
     const Vector3f n = v1.cross(v2).normalized();
     if (std::isnan(angle) || n.norm() == 0.0f) {
@@ -202,7 +202,7 @@ void WidgetGL::mouseMoveEvent(QMouseEvent* event) {
 
 void WidgetGL::mouseReleaseEvent(QMouseEvent *event) {
   if (event->buttons() & Qt::LeftButton) {
-    v2 = screenCoordToVector(event->x(), event->y());
+    v2 = screenCoordToVector(event->position().x(), event->position().y());
     const float angle = std::acos(v1.dot(v2));
     const Vector3f n = v1.cross(v2).normalized();
     if (std::isnan(angle) || n.norm() == 0.0f) {

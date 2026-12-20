@@ -5,7 +5,6 @@ FROM osrf/ros:humble-desktop-full
 
 # Set environment variables
 ENV DEBIAN_FRONTEND=noninteractive
-ENV ROS_DOMAIN_ID=42
 ENV GZ_VERSION=fortress
 
 # Build arguments for user setup
@@ -43,9 +42,10 @@ RUN apt-get update && apt-get install -y \
     ros-humble-xacro \
     ros-humble-urdf \
     ros-humble-rviz2 \
-    # Qt5 development packages for building qt_cpp
-    libqt5serialport5-dev \
-    libqt5gamepad5-dev \
+    # Qt6 development packages for building qt_cpp
+    qt6-base-dev \
+    libqt6opengl6-dev \
+    libqt6serialport6-dev \
     # OpenGL development libraries (for helper_opengl)
     libgl1-mesa-dev \
     libglu1-mesa-dev \
@@ -82,7 +82,6 @@ RUN mkdir -p /ros2_ws && chown -R $USERNAME:$USERNAME /ros2_ws
 # Source ROS2 setup in bashrc for the user
 RUN echo "source /opt/ros/humble/setup.bash" >> /home/$USERNAME/.bashrc && \
     echo "export GZ_VERSION=fortress" >> /home/$USERNAME/.bashrc && \
-    echo "export ROS_DOMAIN_ID=42" >> /home/$USERNAME/.bashrc && \
     echo "# Alias for Gazebo Fortress (ign is the command, gz is for newer versions)" >> /home/$USERNAME/.bashrc && \
     echo "alias gz='ign'" >> /home/$USERNAME/.bashrc
 

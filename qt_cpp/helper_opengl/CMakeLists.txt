@@ -1,14 +1,14 @@
-cmake_minimum_required(VERSION 3.8.2)
+cmake_minimum_required(VERSION 3.16)
 
 project(helper_opengl)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
 
 # Add a compiler flag
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
 
 # Find the QtWidgets library
-find_package(Qt5 REQUIRED COMPONENTS OpenGL)
+find_package(Qt6 REQUIRED COMPONENTS OpenGL OpenGLWidgets)
 find_package (Eigen3 3.3 REQUIRED NO_MODULE)
 
 add_library(helper_opengl
@@ -17,6 +17,8 @@ add_library(helper_opengl
             program.cpp 
             texture.h 
             texture.cpp)
-target_link_libraries(helper_opengl 
-                      Eigen3::Eigen 
-                      Qt5::OpenGL)
+target_link_libraries(helper_opengl
+                      PUBLIC
+                      Eigen3::Eigen
+                      Qt6::OpenGL
+                      Qt6::OpenGLWidgets)

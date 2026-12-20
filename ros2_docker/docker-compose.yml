@@ -25,7 +25,7 @@ services:
       - gazebo_models:/home/${USER:-ros2_user}/.gz
     environment:
       - DISPLAY=${DISPLAY}
-      - ROS_DOMAIN_ID=42
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
       - QT_X11_NO_MITSHM=1
       - GZ_VERSION=fortress
       - GZ_SIM_RESOURCE_PATH=/usr/share/gz-fortress:/home/${USER:-ros2_user}/.gz

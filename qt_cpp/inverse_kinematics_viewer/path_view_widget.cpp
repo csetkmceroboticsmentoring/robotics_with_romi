@@ -243,8 +243,8 @@ void PathViewWidget::add(const float yaw, const std::vector<Vector2f>& points) {
 void PathViewWidget::mousePressEvent(QMouseEvent* event) {
   if (waypoint_enabled && event->button() == Qt::LeftButton) {
     Eigen::Vector2d p;
-    p.x() = static_cast<double>(event->x())/static_cast<double>(width()/2.0) - 1.0;
-    p.y() = 1.0 - static_cast<double>(event->y())/static_cast<double>(height()/2.0);
+    p.x() = static_cast<double>(event->position().x())/static_cast<double>(width()/2.0) - 1.0;
+    p.y() = 1.0 - static_cast<double>(event->position().y())/static_cast<double>(height()/2.0);
     p /= scale_factor;
     emit newWayPoint(p.x(), p.y());
 
