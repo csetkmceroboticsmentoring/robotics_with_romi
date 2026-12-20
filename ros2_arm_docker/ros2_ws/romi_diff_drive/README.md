@@ -118,9 +118,10 @@ romi_diff_drive/
   README.md
   package.xml
   CMakeLists.txt
-  cmd_response.h          Packed I2C command/response structs
-  i2c_slave.h/.cpp        PololuRPiSlave host protocol
-  src/romi_diff_drive.cpp ROS 2 node
+  src/
+    cmd_response.h          Packed I2C command/response structs
+    i2c_slave.h/.cpp        PololuRPiSlave host protocol
+    romi_diff_drive.cpp     ROS 2 node
 ```
 
 `cmd_response.h` must stay packed and match the firmware layout. Static asserts check `CommandData` (14 bytes), `Status` (20 bytes), and `Data` (36 bytes).

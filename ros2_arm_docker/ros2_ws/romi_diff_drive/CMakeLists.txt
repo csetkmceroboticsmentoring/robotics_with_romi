@@ -17,9 +17,9 @@ find_package(tf2_geometry_msgs REQUIRED)
 
 add_executable(romi_diff_drive
   src/romi_diff_drive.cpp
-  i2c_slave.cpp
+  src/i2c_slave.cpp
 )
-target_include_directories(romi_diff_drive PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(romi_diff_drive PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 ament_target_dependencies(romi_diff_drive
   rclcpp
   geometry_msgs
