@@ -37,6 +37,9 @@ ROS2 and Gazebo integration for the Romi robot, including encoder-based odometry
 ### 📁 `ros2_gazebo_docker/`
 Docker containerization for ROS2 Humble and Gazebo Fortress development environment. Provides reproducible containerized setup for ROS2 development.
 
+### 📁 `rpi_cross_compile/`
+Introduction to cross-compiling for 64-bit Raspberry Pi OS on WSL or Linux. Copies a sysroot from the Pi with rsync, then builds a hello program and Qt 6 examples. See the [cross-compile README](rpi_cross_compile/README.md).
+
 ### 📁 `cad/`
 CAD models and designs for the Pololu Romi robot. Includes FreeCAD models with STEP files of the Pololu Romi robot, Raspberry Pi, and A1M28 Lidar. See the [CAD README](cad/README.md) for more details.
 
