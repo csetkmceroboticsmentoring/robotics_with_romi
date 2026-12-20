@@ -4,6 +4,8 @@ Drive the Romi with a Bluetooth game controller. The controller publishes `/joy`
 
 These instructions match a Nintendo Switch Pro Controller on the Pi Zero 2 W. The same ROS 2 nodes work with other pads after the axis numbers are checked.
 
+![Romi ROS 2 joystick teleop](romi_ros2_teleop.gif)
+
 ## One-time setup
 
 ### Bluetooth on the Pi
