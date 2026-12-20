@@ -486,7 +486,7 @@ class RomiSimulator:
                         # You can process it, save it, or publish it to ROS2 here
                     self.camera_update_accumulator = 0.0
             
-            #time.sleep(self.pybullet_dt)
+            time.sleep(self.pybullet_dt)
         
         p.disconnect()
 

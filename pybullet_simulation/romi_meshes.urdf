@@ -6,8 +6,8 @@
   <!-- ========================================== -->
   <link name="base_link">
     <visual>
-      <!-- Match kinematics/origin from romi.urdf "-0.163 -0.0745 -0.036 -->
-      <origin xyz="0.05 +0.155 -0.06" rpy="1.5708 0 -1.5708"/>
+      <!-- Align the FreeCAD Z-up chassis mesh with base_link: X forward, Y left, Z up -->
+      <origin xyz="-0.093907 -0.101473 -0.056751" rpy="0 0 1.5708"/>
       <geometry>
         <!-- STL mesh path relative to this URDF file -->
         <mesh filename="meshes/visual/chasis.stl" scale="0.001 0.001 0.001"/>
@@ -205,9 +205,8 @@
   <!-- ========================================== -->
   <link name="imu_link">
     <visual>
-      <!-- Rotate to lay the board flat (horizontal) - 90 degrees around X axis -->
-      <!-- Adjust position to center the board on the sensor mount -->
-      <origin xyz="0.095 0.102 -0.125" rpy="1.5708 0 -1.5708"/>
+      <!-- New FreeCAD Z-up board uses the same assembled frame as the chassis -->
+      <origin xyz="-0.093907 -0.101473 -0.126751" rpy="0 0 1.5708"/>
       <geometry>
         <!-- STL mesh path relative to this URDF file -->
         <mesh filename="meshes/visual/control_board.stl" scale="0.001 0.001 0.001"/>
@@ -218,7 +217,7 @@
     </visual>
     <!-- Collision matching visual to avoid default box -->
     <collision>
-      <origin xyz="0.095 0.105 -0.125" rpy="1.5708 0 -1.5708"/>
+      <origin xyz="-0.093907 -0.101473 -0.126751" rpy="0 0 1.5708"/>
       <geometry>
         <mesh filename="meshes/visual/control_board.stl" scale="0.001 0.001 0.001"/>
       </geometry>
@@ -243,15 +242,14 @@
   <!-- ========================================== -->
   <link name="camera_link">
     <visual>
-      <!-- Position box far behind camera (negative X = behind, since camera looks forward along +X) -->
-      <!-- Box center at -50mm, with 9mm thickness, front edge at -45.5mm, well behind 12.5mm near plane -->
+      <!-- Camera box is centered on camera_link; 2mm thickness stays inside the near plane -->
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <!-- Raspberry Pi Camera Module 2: ~25mm x 24mm x 9mm -->
-        <box size="0.009 0.025 0.024"/>
+        <!-- Raspberry Pi Camera Module 2: ~25mm x 24mm, visual thickness 2mm -->
+        <box size="0.002 0.025 0.024"/>
       </geometry>
-      <material name="brown">
-        <color rgba="0.6 0.4 0.2 1.0"/>
+      <material name="green">
+        <color rgba="0.1 0.7 0.2 1.0"/>
       </material>
     </visual>
     <inertial>
@@ -267,7 +265,7 @@
     <parent link="sensor_mount"/>
     <child link="camera_link"/>
     <!-- Position camera on sensor mount, facing forward -->
-    <origin xyz="0.05 0 0.03" rpy="0 0 0"/>
+    <origin xyz="0.082 0 0.02" rpy="0 0 0"/>
   </joint>
 
   <!-- Gazebo Camera Plugin -->
