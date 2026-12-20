@@ -24,7 +24,7 @@ This plugin implements a **hybrid approach** for wheel encoder modeling:
 
 ### Prerequisites
 
-- **ros2_docker**: The ROS2 Docker environment is required for using this plugin. See `ros2_docker/` directory for setup instructions.
+- **ros2_gazebo_docker**: The ROS2 Docker environment is required for using this plugin. See `ros2_gazebo_docker/` directory for setup instructions.
 - Gazebo Fortress (Ignition Gazebo 6)
 - CMake 3.10+
 - C++17 compiler
@@ -74,7 +74,7 @@ The plugin is configured in the SDF file (`romi_world.sdf`):
 
 ## Usage
 
-**Note**: This plugin requires the `ros2_docker` environment. Make sure you have the Docker container set up and running before proceeding. See `ros2_docker/` directory for setup instructions.
+**Note**: This plugin requires the `ros2_gazebo_docker` environment. Make sure you have the Docker container set up and running before proceeding. See `ros2_gazebo_docker/` directory for setup instructions.
 
 This section provides step-by-step instructions for building, configuring, and using the Romi encoder plugin.
 
@@ -82,7 +82,7 @@ This section provides step-by-step instructions for building, configuring, and u
 
 #### Inside Docker Container
 
-All commands should be run inside the `ros2_docker` container:
+All commands should be run inside the `ros2_gazebo_docker` container:
 
 ```bash
 cd /ros2_ws/robotics_with_romi/romi_gazebo

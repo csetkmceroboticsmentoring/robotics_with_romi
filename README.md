@@ -34,7 +34,7 @@ PyBullet-based physics simulation for realistic robot motion and camera visualiz
 ### 📁 `romi_gazebo/`
 ROS2 and Gazebo integration for the Romi robot, including encoder-based odometry plugins, world files, and launch configurations.
 
-### 📁 `ros2_docker/`
+### 📁 `ros2_gazebo_docker/`
 Docker containerization for ROS2 Humble and Gazebo Fortress development environment. Provides reproducible containerized setup for ROS2 development.
 
 ### 📁 `cad/`

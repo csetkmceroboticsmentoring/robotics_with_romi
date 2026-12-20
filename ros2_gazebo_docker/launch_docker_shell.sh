@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start the ROS 2 Humble + Gazebo Fortress container and open a shell.
-# Run this from Ubuntu in WSL2:  ./launch.sh
+# Run this from Ubuntu in WSL or Linux:  ./launch_docker_shell.sh
 
 set -euo pipefail
 

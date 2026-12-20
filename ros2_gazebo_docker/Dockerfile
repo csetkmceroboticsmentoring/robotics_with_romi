@@ -86,7 +86,7 @@ RUN echo "source /opt/ros/humble/setup.bash" >> /home/$USERNAME/.bashrc && \
     echo "alias gz='ign'" >> /home/$USERNAME/.bashrc
 
 # Set up entrypoint
-COPY ros2_docker/docker_entrypoint.sh /docker_entrypoint.sh
+COPY ros2_gazebo_docker/docker_entrypoint.sh /docker_entrypoint.sh
 RUN chmod +x /docker_entrypoint.sh && chown $USERNAME:$USERNAME /docker_entrypoint.sh
 
 # Set working directory

@@ -2,7 +2,7 @@ services:
   ros2_gazebo:
     build:
       context: ..
-      dockerfile: ros2_docker/Dockerfile
+      dockerfile: ros2_gazebo_docker/Dockerfile
       args:
         # Use system username if available, otherwise use generic fallback
         USERNAME: ${USER:-ros2_user}
