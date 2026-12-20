@@ -20,8 +20,6 @@ def generate_launch_description():
     gazebo_dir = os.path.dirname(os.path.realpath(__file__))
     sdf_file = os.path.join(
         gazebo_dir,
-        #'tugbot_depot.sdf',
-        #'romi_world.sdf',
         'aruco_field.sdf',
     )
     
@@ -52,4 +50,3 @@ def generate_launch_description():
         gz_sim,
         bridge,
     ])
-

@@ -433,7 +433,7 @@
           <pose>0.05 0.155 -0.06 1.5708 0 -1.5708</pose>
           <geometry>
             <mesh>
-              <uri>file:///ros2_ws/exploration/romi_robot_demos/romi_gazebo/meshes/visual/chasis.stl</uri>
+              <uri>file:///ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/chasis.stl</uri>
               <scale>0.001 0.001 0.001</scale>
             </mesh>
           </geometry>
@@ -470,7 +470,7 @@
           <pose>0 0 0 0 1.5708 4.71239</pose>
           <geometry>
             <mesh>
-              <uri>file:///ros2_ws/exploration/romi_robot_demos/romi_gazebo/meshes/visual/wheel.stl</uri>
+              <uri>file:///ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/wheel.stl</uri>
               <scale>-0.001 0.001 0.001</scale>
             </mesh>
           </geometry>
@@ -541,7 +541,7 @@
           <pose>0 0 0 0 1.5708 4.71239</pose>
           <geometry>
             <mesh>
-              <uri>file:///ros2_ws/exploration/romi_robot_demos/romi_gazebo/meshes/visual/wheel.stl</uri>
+              <uri>file:///ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/wheel.stl</uri>
               <scale>0.001 0.001 0.001</scale>
             </mesh>
           </geometry>
@@ -711,7 +711,7 @@
           <pose>0.095 0.105 -0.125 1.5708 0 -1.5708</pose>
           <geometry>
             <mesh>
-              <uri>file:///ros2_ws/exploration/romi_robot_demos/romi_gazebo/meshes/visual/control_board.stl</uri>
+              <uri>file:///ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/control_board.stl</uri>
               <scale>0.001 0.001 0.001</scale>
             </mesh>
           </geometry>

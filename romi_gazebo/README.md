@@ -105,29 +105,27 @@ This allows Gazebo to find the plugin in the build directory without installing 
 
 ### Step 2: Launch Gazebo
 
-Choose a world in `romi_control.launch.py` by uncommenting one SDF name (the launch file resolves paths next to itself):
+Each world has its own launch file. The launch file resolves the SDF path next to itself:
 
-```python
-sdf_file = os.path.join(
-    gazebo_dir,
-    #'tugbot_depot.sdf',
-    #'romi_world.sdf',
-    'aruco_field.sdf',
-)
-```
+| Launch file | World | Description |
+|-------------|-------|-------------|
+| `romi_control_aruco.launch.py` | `aruco_field.sdf` | Indoor 5m x 3m field with ten DICT_4X4_50 ArUco markers (IDs 0-9) on the walls, Romi + camera + encoder plugin |
+| `romi_control_tugbot_depot.launch.py` | `tugbot_depot.sdf` | Depot environment with Romi + encoder plugin |
+| `romi_control_world.launch.py` | `romi_world.sdf` | Minimal empty world with Romi + encoder plugin |
 
-| World | Description |
-|-------|-------------|
-| `aruco_field.sdf` | Indoor 5m x 3m field with ten DICT_4X4_50 ArUco markers (IDs 0-9) on the walls, Romi + camera + encoder plugin |
-| `tugbot_depot.sdf` | Depot environment with Romi + encoder plugin |
-| `romi_world.sdf` | Minimal empty world with Romi + encoder plugin |
-
-Then launch:
+Then launch the world you want:
 
 ```bash
 cd /ros2_ws/robotics_with_romi/romi_gazebo
 export GZ_SIM_SYSTEM_PLUGIN_PATH=$PWD/build:$GZ_SIM_SYSTEM_PLUGIN_PATH
-ros2 launch romi_control.launch.py
+ros2 launch romi_control_aruco.launch.py
+```
+
+Other worlds:
+
+```bash
+ros2 launch romi_control_tugbot_depot.launch.py
+ros2 launch romi_control_world.launch.py
 ```
 
 This will:
@@ -141,7 +139,7 @@ This will:
 
 - Marker ground truth (poses, sizes, dictionary) is in `markers/poses.yaml`.
 - Marker textures live under `markers/aruco_00.png` ... `aruco_09.png`.
-- The Pi Camera Module v2 sensor publishes on `/model/romi/camera` (Gazebo). Bridge it in `romi_control.launch.py` if you need the image in ROS2.
+- The Pi Camera Module v2 sensor publishes on `/model/romi/camera` (Gazebo). Bridge it in `romi_control_aruco.launch.py` if you need the image in ROS2.
 
 ### Step 3: Control the Robot
 
@@ -290,7 +288,7 @@ The plugin can work alongside the `ignition-gazebo-diff-drive-system` plugin, bu
 
 ### ROS2 Integration
 
-The `ros_gz_bridge` in `romi_control.launch.py` bridges:
+The `ros_gz_bridge` in each launch file (`romi_control_aruco.launch.py`, `romi_control_tugbot_depot.launch.py`, and `romi_control_world.launch.py`) bridges:
 - `/model/romi/cmd_vel` (Gazebo) ↔ `/model/romi/cmd_vel` (ROS2)
 - `/model/romi/odometry` (Gazebo) ↔ `/model/romi/odometry` (ROS2)
 
@@ -318,8 +316,10 @@ The plugin accepts any `cmd_vel` values, and the motor dynamics model will satur
 - `romi_encoder_plugin.h` - Plugin header
 - `romi_encoder_plugin.cpp` - Plugin implementation
 - `CMakeLists.txt` - Build configuration
-- `romi_control.launch.py` - ROS2 launch (Gazebo + `ros_gz_bridge`)
-- `aruco_field.sdf` - ArUco marker field world (default in launch file)
+- `romi_control_aruco.launch.py` - ROS2 launch for `aruco_field.sdf` (Gazebo + `ros_gz_bridge`)
+- `romi_control_tugbot_depot.launch.py` - ROS2 launch for `tugbot_depot.sdf` (Gazebo + `ros_gz_bridge`)
+- `romi_control_world.launch.py` - ROS2 launch for `romi_world.sdf` (Gazebo + `ros_gz_bridge`)
+- `aruco_field.sdf` - ArUco marker field world
 - `tugbot_depot.sdf` - Depot world with plugin configuration
 - `romi_world.sdf` - Minimal world with plugin configuration
 - `markers/` - ArUco textures and `poses.yaml` ground truth
