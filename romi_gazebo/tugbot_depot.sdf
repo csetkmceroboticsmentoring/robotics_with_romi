@@ -430,7 +430,7 @@
           </inertia>
         </inertial>
         <visual name="visual_base_link">
-          <pose>0.05 0.155 -0.06 1.5708 0 -1.5708</pose>
+          <pose>0.093907 0.101473 -0.056751 0 0 -1.5708</pose>
           <geometry>
             <mesh>
               <uri>file:///ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/chasis.stl</uri>
@@ -708,7 +708,7 @@
           </inertia>
         </inertial>
         <visual name="visual_imu">
-          <pose>0.095 0.105 -0.125 1.5708 0 -1.5708</pose>
+          <pose>0.093907 0.101473 -0.126751 0 0 -1.5708</pose>
           <geometry>
             <mesh>
               <uri>file:///ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/control_board.stl</uri>
