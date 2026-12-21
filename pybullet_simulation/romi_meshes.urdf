@@ -142,7 +142,7 @@
   <joint name="front_caster_ball_joint" type="fixed">
     <parent link="base_link"/>
     <child link="front_caster_ball"/>
-    <origin xyz="0.065 0 0.0127" rpy="0 0 0"/>
+    <origin xyz="0.044 0 0.0127" rpy="0 0 0"/>
   </joint>
 
   <!-- ========================================== -->
@@ -177,7 +177,7 @@
   <joint name="rear_caster_ball_joint" type="fixed">
     <parent link="base_link"/>
     <child link="rear_caster_ball"/>
-    <origin xyz="-0.042 0 0.0127" rpy="0 0 0"/>
+    <origin xyz="-0.063 0 0.0127" rpy="0 0 0"/>
   </joint>
 
   <!-- ========================================== -->

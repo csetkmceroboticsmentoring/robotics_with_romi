@@ -3,8 +3,8 @@
 Inspect Romi URDF alignment in PyBullet.
 
 Loads romi_meshes.urdf as a fixed visual model and overlays axes, wheel
-axles, and bounding boxes so the chassis, control board, and wheels can
-be checked against the robot frame.
+axles, caster balls, and bounding boxes so the chassis, control board,
+wheels, and casters can be checked against the robot frame.
 
 Usage:
     # From pybullet_simulation directory:
@@ -19,12 +19,14 @@ Controls:
     3  Front view
     4  Left view
     5  Right view
+    6  Bottom view
     O  Toggle alignment overlays
     R  Reload URDF after editing origins
     ESC  Exit
 """
 
 import argparse
+import math
 import os
 import struct
 import sys
@@ -152,6 +154,25 @@ def draw_cross(center, size, color, line_width=2):
     return ids
 
 
+def draw_circle(center, radius, color, segments=36, line_width=2):
+    ids = []
+    for i in range(segments):
+        a0 = 2.0 * math.pi * i / segments
+        a1 = 2.0 * math.pi * (i + 1) / segments
+        p0 = [
+            center[0] + radius * math.cos(a0),
+            center[1] + radius * math.sin(a0),
+            center[2],
+        ]
+        p1 = [
+            center[0] + radius * math.cos(a1),
+            center[1] + radius * math.sin(a1),
+            center[2],
+        ]
+        ids.append(p.addUserDebugLine(p0, p1, lineColorRGB=color, lineWidth=line_width))
+    return ids
+
+
 def format_vec(values, digits=4):
     return "(" + ", ".join(f"{v:.{digits}f}" for v in values) + ")"
 
@@ -242,15 +263,21 @@ def print_alignment_report(robot_id, urdf_path):
     left_idx = link_index_by_name(robot_id, "left_wheel")
     right_idx = link_index_by_name(robot_id, "right_wheel")
     board_idx = link_index_by_name(robot_id, "imu_link")
+    front_caster_idx = link_index_by_name(robot_id, "front_caster_ball")
+    rear_caster_idx = link_index_by_name(robot_id, "rear_caster_ball")
 
     left_pos, _ = link_world_pose(robot_id, left_idx)
     right_pos, _ = link_world_pose(robot_id, right_idx)
     board_pos, board_orn = link_world_pose(robot_id, board_idx)
+    front_caster_pos, _ = link_world_pose(robot_id, front_caster_idx)
+    rear_caster_pos, _ = link_world_pose(robot_id, rear_caster_idx)
 
     chassis_aabb = visual_aabb_for_link(robot_id, -1, urdf_path)
     left_aabb = visual_aabb_for_link(robot_id, left_idx, urdf_path)
     right_aabb = visual_aabb_for_link(robot_id, right_idx, urdf_path)
     board_aabb = visual_aabb_for_link(robot_id, board_idx, urdf_path)
+    front_caster_aabb = visual_aabb_for_link(robot_id, front_caster_idx, urdf_path)
+    rear_caster_aabb = visual_aabb_for_link(robot_id, rear_caster_idx, urdf_path)
 
     wheel_span = right_pos[1] - left_pos[1]
     axle_mid = [
@@ -282,7 +309,17 @@ def print_alignment_report(robot_id, urdf_path):
           f"dy={board_center[1] - chassis_center[1]:+.4f}")
     print(f"Axle vs chassis XY:     dx={axle_mid[0] - chassis_center[0]:+.4f}  "
           f"dy={axle_mid[1] - chassis_center[1]:+.4f}")
+    print(f"Front caster center:    {format_vec(front_caster_pos)}")
+    print(f"Rear caster center:     {format_vec(rear_caster_pos)}")
+    print(f"Front caster AABB:      {format_vec(front_caster_aabb[0])}  {format_vec(front_caster_aabb[1])}")
+    print(f"Rear caster AABB:       {format_vec(rear_caster_aabb[0])}  {format_vec(rear_caster_aabb[1])}")
+    print(f"Front caster bottom Z:  {front_caster_aabb[0][2]:.4f} m")
+    print(f"Rear caster bottom Z:   {rear_caster_aabb[0][2]:.4f} m")
+    print(f"Left wheel bottom Z:    {left_aabb[0][2]:.4f} m")
+    print(f"Right wheel bottom Z:   {right_aabb[0][2]:.4f} m")
+    print(f"Chassis bottom Z:       {chassis_aabb[0][2]:.4f} m")
     print("X red = forward, Y green = left, Z blue = up")
+    print("Use view 6 for the underside when aligning caster balls.")
     print("==============================\n", flush=True)
 
 
@@ -293,6 +330,13 @@ class AlignmentInspector:
         ord("3"): dict(distance=0.38, yaw=0, pitch=-10, target=[0.0, 0.0, 0.06]),
         ord("4"): dict(distance=0.38, yaw=90, pitch=-10, target=[0.0, 0.0, 0.06]),
         ord("5"): dict(distance=0.38, yaw=-90, pitch=-10, target=[0.0, 0.0, 0.06]),
+        ord("6"): dict(
+            distance=0.32,
+            yaw=180,
+            pitch=89,
+            target=[0.0, 0.0, 0.01],
+            hide_plane=True,
+        ),
     }
 
     def __init__(self, urdf_path, use_gui=True):
@@ -304,6 +348,8 @@ class AlignmentInspector:
         self.use_gui = use_gui
         self.overlays_enabled = True
         self.robot_id = None
+        self.plane_id = None
+        self.bottom_view = False
 
         self.client = p.connect(p.GUI if use_gui else p.DIRECT)
         p.setAdditionalSearchPath(pybullet_data.getDataPath())
@@ -316,16 +362,26 @@ class AlignmentInspector:
             p.configureDebugVisualizer(p.COV_ENABLE_GUI, 1)
             self.set_camera(self.CAMERA_VIEWS[ord("1")])
 
-        p.loadURDF("plane.urdf")
+        self.plane_id = p.loadURDF("plane.urdf")
         self.load_robot()
 
+    def set_plane_visible(self, visible):
+        if self.plane_id is None:
+            return
+        alpha = 1.0 if visible else 0.0
+        p.changeVisualShape(self.plane_id, -1, rgbaColor=[0.85, 0.85, 0.85, alpha])
+
     def set_camera(self, view):
+        self.bottom_view = bool(view.get("hide_plane", False))
+        self.set_plane_visible(not self.bottom_view)
         p.resetDebugVisualizerCamera(
             cameraDistance=view["distance"],
             cameraYaw=view["yaw"],
             cameraPitch=view["pitch"],
             cameraTargetPosition=view["target"],
         )
+        if self.use_gui and self.robot_id is not None:
+            self.draw_overlays()
 
     def load_robot(self):
         if self.robot_id is not None:
@@ -343,10 +399,12 @@ class AlignmentInspector:
 
     def draw_overlays(self):
         p.removeAllUserDebugItems()
+        text_z = -0.05 if self.bottom_view else 0.18
+        help_z = -0.065 if self.bottom_view else 0.165
         if not self.overlays_enabled:
             p.addUserDebugText(
-                "Overlays off  |  O: toggle  R: reload  1-5: views  ESC: exit",
-                [0.0, 0.0, 0.18],
+                "Overlays off  |  O: toggle  R: reload  1-6: views  ESC: exit",
+                [0.0, 0.0, text_z],
                 textColorRGB=[0.1, 0.1, 0.1],
                 textSize=1.1,
             )
@@ -361,10 +419,19 @@ class AlignmentInspector:
         left_idx = link_index_by_name(self.robot_id, "left_wheel")
         right_idx = link_index_by_name(self.robot_id, "right_wheel")
         board_idx = link_index_by_name(self.robot_id, "imu_link")
+        front_caster_idx = link_index_by_name(self.robot_id, "front_caster_ball")
+        rear_caster_idx = link_index_by_name(self.robot_id, "rear_caster_ball")
 
         left_pos, left_orn = link_world_pose(self.robot_id, left_idx)
         right_pos, right_orn = link_world_pose(self.robot_id, right_idx)
         board_pos, board_orn = link_world_pose(self.robot_id, board_idx)
+        front_caster_pos, _ = link_world_pose(self.robot_id, front_caster_idx)
+        rear_caster_pos, _ = link_world_pose(self.robot_id, rear_caster_idx)
+        front_caster_aabb = visual_aabb_for_link(self.robot_id, front_caster_idx, self.urdf_path)
+        rear_caster_aabb = visual_aabb_for_link(self.robot_id, rear_caster_idx, self.urdf_path)
+        front_radius = 0.5 * (front_caster_aabb[1][0] - front_caster_aabb[0][0])
+        rear_radius = 0.5 * (rear_caster_aabb[1][0] - rear_caster_aabb[0][0])
+        caster_draw_z = min(front_caster_aabb[0][2], rear_caster_aabb[0][2]) + 0.0005
 
         p.addUserDebugLine(left_pos, right_pos, lineColorRGB=[1.0, 0.85, 0.0], lineWidth=3)
         draw_cross(left_pos, 0.012, [1.0, 0.85, 0.0])
@@ -377,15 +444,54 @@ class AlignmentInspector:
         draw_axes(board_pos, board_orn, length=0.035, line_width=2)
         draw_cross(board_pos, 0.01, [0.1, 0.1, 0.1])
 
+        draw_cross(front_caster_pos, 0.012, [0.9, 0.2, 0.1])
+        draw_cross(rear_caster_pos, 0.012, [0.9, 0.9, 0.9])
+        draw_circle(
+            [front_caster_pos[0], front_caster_pos[1], caster_draw_z],
+            front_radius,
+            [0.9, 0.2, 0.1],
+            line_width=2,
+        )
+        draw_circle(
+            [rear_caster_pos[0], rear_caster_pos[1], caster_draw_z],
+            rear_radius,
+            [0.85, 0.85, 0.85],
+            line_width=2,
+        )
+        p.addUserDebugLine(
+            front_caster_pos,
+            [front_caster_pos[0], front_caster_pos[1], front_caster_aabb[0][2]],
+            lineColorRGB=[0.9, 0.2, 0.1],
+            lineWidth=2,
+        )
+        p.addUserDebugLine(
+            rear_caster_pos,
+            [rear_caster_pos[0], rear_caster_pos[1], rear_caster_aabb[0][2]],
+            lineColorRGB=[0.85, 0.85, 0.85],
+            lineWidth=2,
+        )
         p.addUserDebugText(
-            "Yellow: wheel axle   Blue box: chassis AABB   Gray box: board AABB",
-            [0.0, 0.0, 0.18],
+            "front caster",
+            [front_caster_pos[0], front_caster_pos[1] + 0.02, caster_draw_z],
+            textColorRGB=[0.9, 0.2, 0.1],
+            textSize=1.0,
+        )
+        p.addUserDebugText(
+            "rear caster",
+            [rear_caster_pos[0], rear_caster_pos[1] + 0.02, caster_draw_z],
+            textColorRGB=[0.3, 0.3, 0.3],
+            textSize=1.0,
+        )
+
+        p.addUserDebugText(
+            "Yellow: wheel axle   Blue box: chassis AABB   Gray box: board AABB   Red/white: casters",
+            [0.0, 0.0, text_z],
             textColorRGB=[0.1, 0.1, 0.1],
             textSize=1.1,
         )
         p.addUserDebugText(
-            "1 iso  2 top  3 front  4 left  5 right  O overlays  R reload  ESC exit",
-            [0.0, 0.0, 0.165],
+            "1 iso  2 top  3 front  4 left  5 right  6 bottom  O overlays  R reload  ESC exit",
+            [0.0, 0.0, help_z],
             textColorRGB=[0.1, 0.1, 0.1],
             textSize=1.0,
         )
@@ -412,7 +518,7 @@ class AlignmentInspector:
     def run(self):
         print("Romi URDF alignment inspector")
         print(f"URDF: {self.urdf_path}")
-        print("1 iso | 2 top | 3 front | 4 left | 5 right | O overlays | R reload | ESC exit")
+        print("1 iso | 2 top | 3 front | 4 left | 5 right | 6 bottom | O overlays | R reload | ESC exit")
 
         if not self.use_gui:
             p.disconnect()
