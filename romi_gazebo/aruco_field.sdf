@@ -653,13 +653,17 @@
           </inertia>
         </inertial>
         <visual name="pi_camera_v2_body">
-          <pose>-0.001 0 0 0 0 0</pose>
+          <!-- STL is Z-up with the lens on +Z. Pitch it so the lens faces camera_link +X. -->
+          <pose>-0.001 0 -0.002469 0 1.5708 0</pose>
           <geometry>
-            <box><size>0.002 0.024 0.025</size></box>
+            <mesh>
+              <uri>file:///ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/camera_module_v2.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
           </geometry>
           <material>
-            <ambient>0.05 0.05 0.05 1</ambient>
-            <diffuse>0.05 0.05 0.05 1</diffuse>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.75 0.75 0.75 1</diffuse>
           </material>
         </visual>
         <sensor name="pi_camera_v2" type="camera">

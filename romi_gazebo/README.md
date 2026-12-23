@@ -112,6 +112,7 @@ Each world has its own launch file. The launch file resolves the SDF path next t
 | `romi_control_aruco.launch.py` | `aruco_field.sdf` | Indoor 5m x 3m field with ten DICT_4X4_50 ArUco markers (IDs 0-9) on the walls, Romi + camera + encoder plugin |
 | `romi_control_tugbot_depot.launch.py` | `tugbot_depot.sdf` | Depot environment with Romi + encoder plugin |
 | `romi_control_world.launch.py` | `romi_world.sdf` | Minimal empty world with Romi + encoder plugin |
+| `romi_control_elliptical_track.launch.py` | `elliptical_track.sdf` | 7m x 4m elliptical track with pit, Romi + encoder plugin |
 
 Then launch the world you want:
 
@@ -126,6 +127,7 @@ Other worlds:
 ```bash
 ros2 launch romi_control_tugbot_depot.launch.py
 ros2 launch romi_control_world.launch.py
+ros2 launch romi_control_elliptical_track.launch.py
 ```
 
 This will:
@@ -288,7 +290,7 @@ The plugin can work alongside the `ignition-gazebo-diff-drive-system` plugin, bu
 
 ### ROS2 Integration
 
-The `ros_gz_bridge` in each launch file (`romi_control_aruco.launch.py`, `romi_control_tugbot_depot.launch.py`, and `romi_control_world.launch.py`) bridges:
+The `ros_gz_bridge` in each launch file (`romi_control_aruco.launch.py`, `romi_control_tugbot_depot.launch.py`, `romi_control_world.launch.py`, and `romi_control_elliptical_track.launch.py`) bridges:
 - `/model/romi/cmd_vel` (Gazebo) ↔ `/model/romi/cmd_vel` (ROS2)
 - `/model/romi/odometry` (Gazebo) ↔ `/model/romi/odometry` (ROS2)
 
@@ -319,8 +321,10 @@ The plugin accepts any `cmd_vel` values, and the motor dynamics model will satur
 - `romi_control_aruco.launch.py` - ROS2 launch for `aruco_field.sdf` (Gazebo + `ros_gz_bridge`)
 - `romi_control_tugbot_depot.launch.py` - ROS2 launch for `tugbot_depot.sdf` (Gazebo + `ros_gz_bridge`)
 - `romi_control_world.launch.py` - ROS2 launch for `romi_world.sdf` (Gazebo + `ros_gz_bridge`)
+- `romi_control_elliptical_track.launch.py` - ROS2 launch for `elliptical_track.sdf` (Gazebo + `ros_gz_bridge`)
 - `aruco_field.sdf` - ArUco marker field world
 - `tugbot_depot.sdf` - Depot world with plugin configuration
 - `romi_world.sdf` - Minimal world with plugin configuration
+- `elliptical_track.sdf` - Elliptical track world with plugin configuration
 - `markers/` - ArUco textures and `poses.yaml` ground truth
 

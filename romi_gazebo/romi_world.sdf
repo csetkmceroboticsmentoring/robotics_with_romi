@@ -451,6 +451,41 @@
         <child>imu_link</child>
       </joint>
 
+      <!-- Raspberry Pi Camera Module v2. STL is Z-up with the lens on +Z. -->
+      <link name="camera_link">
+        <pose>-0.083 0 0.060 0 0 3.1416</pose>
+        <inertial>
+          <mass>0.003</mass>
+          <inertia>
+            <ixx>1.8e-07</ixx>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyy>1.8e-07</iyy>
+            <iyz>0.0</iyz>
+            <izz>3.6e-07</izz>
+          </inertia>
+        </inertial>
+        <visual name="pi_camera_v2_body">
+          <!-- Pitch the mesh so the lens faces camera_link +X, which is robot forward. -->
+          <pose>-0.001 0 -0.002469 0 1.5708 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/camera_module_v2.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.75 0.75 0.75 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name="camera_joint" type="fixed">
+        <parent>base_link</parent>
+        <child>camera_link</child>
+      </joint>
+
       <!-- Romi Encoder Plugin -->
       <!-- Uses WheelWithEncoder class to model DC motor wheel encoder pairs -->
       <!-- Implements hybrid approach: cmd_vel sets targets, physics provides feedback -->

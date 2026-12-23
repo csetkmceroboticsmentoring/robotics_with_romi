@@ -1,0 +1,2574 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <world name="elliptical_track">
+    <!--
+      Elliptical Romi track enclosed in a 7 m x 4 m box with 0.2 m walls.
+      Origin is the center of the enclosure. +X is east, +Y is north, +Z is up.
+      Track width is 0.19 m (wheelbase 0.14 m + 0.05 m).
+      Centerline ellipse: semi-major 2.80 m (X), semi-minor 1.30 m (Y).
+      The track is a black painted surface with no curbs.
+      A black square pit on the south side holds the robot at spawn.
+      A short black pit lane joins the pit to the track, with a small gap at the merge.
+      The Pi Camera Module v2 publishes on /model/romi/camera.
+    -->
+
+    <physics name='1ms' type='ode'>
+      <max_step_size>0.01</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <solver>
+        <type>quick</type>
+        <iters>50</iters>
+        <sor>1.4</sor>
+        <use_dynamic_moi_rescaling>1</use_dynamic_moi_rescaling>
+      </solver>
+    </physics>
+
+    <plugin name='ignition::gazebo::systems::Physics' filename='libignition-gazebo-physics-system.so'/>
+    <plugin name='ignition::gazebo::systems::UserCommands' filename='libignition-gazebo-user-commands-system.so'/>
+    <plugin name='ignition::gazebo::systems::SceneBroadcaster' filename='libignition-gazebo-scene-broadcaster-system.so'/>
+    <plugin name='ignition::gazebo::systems::Sensors' filename='ignition-gazebo-sensors-system'>
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <scene>
+      <ambient>1 1 1 1</ambient>
+      <background>0.3 0.7 0.9 1</background>
+      <shadows>0</shadows>
+      <grid>0</grid>
+    </scene>
+
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>3.0</mu>
+                <mu2>3.0</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="track_arena">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="arena">
+        <visual name="arena_floor_visual">
+          <pose>0 0 0.00015 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.92 3.92 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.62 0.82 0.52 1</ambient>
+            <diffuse>0.62 0.82 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="wall_south_collision">
+          <pose>0 -1.98 0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7 0.04 0.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="wall_south_visual">
+          <pose>0 -1.98 0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7 0.04 0.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <collision name="wall_north_collision">
+          <pose>0 1.98 0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7 0.04 0.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="wall_north_visual">
+          <pose>0 1.98 0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7 0.04 0.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <collision name="wall_west_collision">
+          <pose>-3.48 0 0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 3.92 0.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="wall_west_visual">
+          <pose>-3.48 0 0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 3.92 0.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <collision name="wall_east_collision">
+          <pose>3.48 0 0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 3.92 0.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="wall_east_visual">
+          <pose>3.48 0 0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 3.92 0.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_00_visual">
+          <pose>2.798921 0.025519 0.0004 0 0 1.613067</pose>
+          <geometry>
+            <box>
+              <size>0.061083 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_01_visual">
+          <pose>2.794605 0.076517 0.0004 0 0 1.697139</pose>
+          <geometry>
+            <box>
+              <size>0.061369 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_02_visual">
+          <pose>2.78598 0.127398 0.0004 0 0 1.779833</pose>
+          <geometry>
+            <box>
+              <size>0.061932 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_03_visual">
+          <pose>2.77306 0.178082 0.0004 0 0 1.860337</pose>
+          <geometry>
+            <box>
+              <size>0.062762 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_04_visual">
+          <pose>2.755863 0.228491 0.0004 0 0 1.937981</pose>
+          <geometry>
+            <box>
+              <size>0.063842 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_05_visual">
+          <pose>2.734417 0.278548 0.0004 0 0 2.012259</pose>
+          <geometry>
+            <box>
+              <size>0.065149 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_06_visual">
+          <pose>2.708755 0.328176 0.0004 0 0 2.082835</pose>
+          <geometry>
+            <box>
+              <size>0.06666 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_07_visual">
+          <pose>2.678916 0.377297 0.0004 0 0 2.149531</pose>
+          <geometry>
+            <box>
+              <size>0.068352 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_08_visual">
+          <pose>2.644947 0.425837 0.0004 0 0 2.212303</pose>
+          <geometry>
+            <box>
+              <size>0.070198 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_09_visual">
+          <pose>2.606899 0.47372 0.0004 0 0 2.271212</pose>
+          <geometry>
+            <box>
+              <size>0.072174 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_10_visual">
+          <pose>2.564832 0.520873 0.0004 0 0 2.326396</pose>
+          <geometry>
+            <box>
+              <size>0.074256 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_11_visual">
+          <pose>2.51881 0.567223 0.0004 0 0 2.378048</pose>
+          <geometry>
+            <box>
+              <size>0.076422 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_12_visual">
+          <pose>2.468904 0.612698 0.0004 0 0 2.426389</pose>
+          <geometry>
+            <box>
+              <size>0.078652 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_13_visual">
+          <pose>2.415191 0.657228 0.0004 0 0 2.471658</pose>
+          <geometry>
+            <box>
+              <size>0.080926 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_14_visual">
+          <pose>2.357754 0.700745 0.0004 0 0 2.514097</pose>
+          <geometry>
+            <box>
+              <size>0.083227 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_15_visual">
+          <pose>2.296681 0.743181 0.0004 0 0 2.553943</pose>
+          <geometry>
+            <box>
+              <size>0.085539 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_16_visual">
+          <pose>2.232067 0.784471 0.0004 0 0 2.591423</pose>
+          <geometry>
+            <box>
+              <size>0.087848 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_17_visual">
+          <pose>2.164012 0.824552 0.0004 0 0 2.62675</pose>
+          <geometry>
+            <box>
+              <size>0.090139 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_18_visual">
+          <pose>2.09262 0.863362 0.0004 0 0 2.660125</pose>
+          <geometry>
+            <box>
+              <size>0.092401 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_19_visual">
+          <pose>2.018001 0.90084 0.0004 0 0 2.69173</pose>
+          <geometry>
+            <box>
+              <size>0.094624 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_20_visual">
+          <pose>1.940271 0.936929 0.0004 0 0 2.721735</pose>
+          <geometry>
+            <box>
+              <size>0.096795 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_21_visual">
+          <pose>1.859548 0.971574 0.0004 0 0 2.750293</pose>
+          <geometry>
+            <box>
+              <size>0.098908 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_22_visual">
+          <pose>1.775959 1.00472 0.0004 0 0 2.777546</pose>
+          <geometry>
+            <box>
+              <size>0.100952 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_23_visual">
+          <pose>1.689631 1.036317 0.0004 0 0 2.803622</pose>
+          <geometry>
+            <box>
+              <size>0.102921 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_24_visual">
+          <pose>1.600698 1.066316 0.0004 0 0 2.828637</pose>
+          <geometry>
+            <box>
+              <size>0.104807 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_25_visual">
+          <pose>1.509296 1.094671 0.0004 0 0 2.852699</pose>
+          <geometry>
+            <box>
+              <size>0.106604 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_26_visual">
+          <pose>1.415568 1.121339 0.0004 0 0 2.875904</pose>
+          <geometry>
+            <box>
+              <size>0.108306 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_27_visual">
+          <pose>1.319656 1.146277 0.0004 0 0 2.898341</pose>
+          <geometry>
+            <box>
+              <size>0.109907 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_28_visual">
+          <pose>1.22171 1.169447 0.0004 0 0 2.920093</pose>
+          <geometry>
+            <box>
+              <size>0.111404 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_29_visual">
+          <pose>1.12188 1.190815 0.0004 0 0 2.941235</pose>
+          <geometry>
+            <box>
+              <size>0.11279 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_30_visual">
+          <pose>1.020321 1.210346 0.0004 0 0 2.961836</pose>
+          <geometry>
+            <box>
+              <size>0.114063 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_31_visual">
+          <pose>0.917188 1.228011 0.0004 0 0 2.981962</pose>
+          <geometry>
+            <box>
+              <size>0.115218 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_32_visual">
+          <pose>0.81264 1.243783 0.0004 0 0 3.001673</pose>
+          <geometry>
+            <box>
+              <size>0.116253 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_33_visual">
+          <pose>0.70684 1.257636 0.0004 0 0 3.021027</pose>
+          <geometry>
+            <box>
+              <size>0.117164 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_34_visual">
+          <pose>0.59995 1.269551 0.0004 0 0 3.040075</pose>
+          <geometry>
+            <box>
+              <size>0.11795 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_35_visual">
+          <pose>0.492135 1.279508 0.0004 0 0 3.058871</pose>
+          <geometry>
+            <box>
+              <size>0.118608 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_36_visual">
+          <pose>0.383561 1.287492 0.0004 0 0 3.077462</pose>
+          <geometry>
+            <box>
+              <size>0.119136 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_37_visual">
+          <pose>0.274395 1.293491 0.0004 0 0 3.095896</pose>
+          <geometry>
+            <box>
+              <size>0.119534 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_38_visual">
+          <pose>0.164806 1.297495 0.0004 0 0 3.114219</pose>
+          <geometry>
+            <box>
+              <size>0.119799 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_39_visual">
+          <pose>0.054964 1.299499 0.0004 0 0 3.132476</pose>
+          <geometry>
+            <box>
+              <size>0.119932 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_40_visual">
+          <pose>-0.054964 1.299499 0.0004 0 0 -3.132476</pose>
+          <geometry>
+            <box>
+              <size>0.119932 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_41_visual">
+          <pose>-0.164806 1.297495 0.0004 0 0 -3.114219</pose>
+          <geometry>
+            <box>
+              <size>0.119799 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_42_visual">
+          <pose>-0.274395 1.293491 0.0004 0 0 -3.095896</pose>
+          <geometry>
+            <box>
+              <size>0.119534 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_43_visual">
+          <pose>-0.383561 1.287492 0.0004 0 0 -3.077462</pose>
+          <geometry>
+            <box>
+              <size>0.119136 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_44_visual">
+          <pose>-0.492135 1.279508 0.0004 0 0 -3.058871</pose>
+          <geometry>
+            <box>
+              <size>0.118608 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_45_visual">
+          <pose>-0.59995 1.269551 0.0004 0 0 -3.040075</pose>
+          <geometry>
+            <box>
+              <size>0.11795 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_46_visual">
+          <pose>-0.70684 1.257636 0.0004 0 0 -3.021027</pose>
+          <geometry>
+            <box>
+              <size>0.117164 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_47_visual">
+          <pose>-0.81264 1.243783 0.0004 0 0 -3.001673</pose>
+          <geometry>
+            <box>
+              <size>0.116253 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_48_visual">
+          <pose>-0.917188 1.228011 0.0004 0 0 -2.981962</pose>
+          <geometry>
+            <box>
+              <size>0.115218 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_49_visual">
+          <pose>-1.020321 1.210346 0.0004 0 0 -2.961836</pose>
+          <geometry>
+            <box>
+              <size>0.114063 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_50_visual">
+          <pose>-1.12188 1.190815 0.0004 0 0 -2.941235</pose>
+          <geometry>
+            <box>
+              <size>0.11279 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_51_visual">
+          <pose>-1.22171 1.169447 0.0004 0 0 -2.920093</pose>
+          <geometry>
+            <box>
+              <size>0.111404 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_52_visual">
+          <pose>-1.319656 1.146277 0.0004 0 0 -2.898341</pose>
+          <geometry>
+            <box>
+              <size>0.109907 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_53_visual">
+          <pose>-1.415568 1.121339 0.0004 0 0 -2.875904</pose>
+          <geometry>
+            <box>
+              <size>0.108306 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_54_visual">
+          <pose>-1.509296 1.094671 0.0004 0 0 -2.852699</pose>
+          <geometry>
+            <box>
+              <size>0.106604 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_55_visual">
+          <pose>-1.600698 1.066316 0.0004 0 0 -2.828637</pose>
+          <geometry>
+            <box>
+              <size>0.104807 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_56_visual">
+          <pose>-1.689631 1.036317 0.0004 0 0 -2.803622</pose>
+          <geometry>
+            <box>
+              <size>0.102921 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_57_visual">
+          <pose>-1.775959 1.00472 0.0004 0 0 -2.777546</pose>
+          <geometry>
+            <box>
+              <size>0.100952 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_58_visual">
+          <pose>-1.859548 0.971574 0.0004 0 0 -2.750293</pose>
+          <geometry>
+            <box>
+              <size>0.098908 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_59_visual">
+          <pose>-1.940271 0.936929 0.0004 0 0 -2.721735</pose>
+          <geometry>
+            <box>
+              <size>0.096795 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_60_visual">
+          <pose>-2.018001 0.90084 0.0004 0 0 -2.69173</pose>
+          <geometry>
+            <box>
+              <size>0.094624 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_61_visual">
+          <pose>-2.09262 0.863362 0.0004 0 0 -2.660125</pose>
+          <geometry>
+            <box>
+              <size>0.092401 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_62_visual">
+          <pose>-2.164012 0.824552 0.0004 0 0 -2.62675</pose>
+          <geometry>
+            <box>
+              <size>0.090139 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_63_visual">
+          <pose>-2.232067 0.784471 0.0004 0 0 -2.591423</pose>
+          <geometry>
+            <box>
+              <size>0.087848 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_64_visual">
+          <pose>-2.296681 0.743181 0.0004 0 0 -2.553943</pose>
+          <geometry>
+            <box>
+              <size>0.085539 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_65_visual">
+          <pose>-2.357754 0.700745 0.0004 0 0 -2.514097</pose>
+          <geometry>
+            <box>
+              <size>0.083227 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_66_visual">
+          <pose>-2.415191 0.657228 0.0004 0 0 -2.471658</pose>
+          <geometry>
+            <box>
+              <size>0.080926 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_67_visual">
+          <pose>-2.468904 0.612698 0.0004 0 0 -2.426389</pose>
+          <geometry>
+            <box>
+              <size>0.078652 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_68_visual">
+          <pose>-2.51881 0.567223 0.0004 0 0 -2.378048</pose>
+          <geometry>
+            <box>
+              <size>0.076422 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_69_visual">
+          <pose>-2.564832 0.520873 0.0004 0 0 -2.326396</pose>
+          <geometry>
+            <box>
+              <size>0.074256 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_70_visual">
+          <pose>-2.606899 0.47372 0.0004 0 0 -2.271212</pose>
+          <geometry>
+            <box>
+              <size>0.072174 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_71_visual">
+          <pose>-2.644947 0.425837 0.0004 0 0 -2.212303</pose>
+          <geometry>
+            <box>
+              <size>0.070198 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_72_visual">
+          <pose>-2.678916 0.377297 0.0004 0 0 -2.149531</pose>
+          <geometry>
+            <box>
+              <size>0.068352 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_73_visual">
+          <pose>-2.708755 0.328176 0.0004 0 0 -2.082835</pose>
+          <geometry>
+            <box>
+              <size>0.06666 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_74_visual">
+          <pose>-2.734417 0.278548 0.0004 0 0 -2.012259</pose>
+          <geometry>
+            <box>
+              <size>0.065149 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_75_visual">
+          <pose>-2.755863 0.228491 0.0004 0 0 -1.937981</pose>
+          <geometry>
+            <box>
+              <size>0.063842 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_76_visual">
+          <pose>-2.77306 0.178082 0.0004 0 0 -1.860337</pose>
+          <geometry>
+            <box>
+              <size>0.062762 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_77_visual">
+          <pose>-2.78598 0.127398 0.0004 0 0 -1.779833</pose>
+          <geometry>
+            <box>
+              <size>0.061932 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_78_visual">
+          <pose>-2.794605 0.076517 0.0004 0 0 -1.697139</pose>
+          <geometry>
+            <box>
+              <size>0.061369 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_79_visual">
+          <pose>-2.798921 0.025519 0.0004 0 0 -1.613067</pose>
+          <geometry>
+            <box>
+              <size>0.061083 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_80_visual">
+          <pose>-2.798921 -0.025519 0.0004 0 0 -1.528525</pose>
+          <geometry>
+            <box>
+              <size>0.061083 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_81_visual">
+          <pose>-2.794605 -0.076517 0.0004 0 0 -1.444454</pose>
+          <geometry>
+            <box>
+              <size>0.061369 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_82_visual">
+          <pose>-2.78598 -0.127398 0.0004 0 0 -1.36176</pose>
+          <geometry>
+            <box>
+              <size>0.061932 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_83_visual">
+          <pose>-2.77306 -0.178082 0.0004 0 0 -1.281255</pose>
+          <geometry>
+            <box>
+              <size>0.062762 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_84_visual">
+          <pose>-2.755863 -0.228491 0.0004 0 0 -1.203611</pose>
+          <geometry>
+            <box>
+              <size>0.063842 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_85_visual">
+          <pose>-2.734417 -0.278548 0.0004 0 0 -1.129334</pose>
+          <geometry>
+            <box>
+              <size>0.065149 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_86_visual">
+          <pose>-2.708755 -0.328176 0.0004 0 0 -1.058757</pose>
+          <geometry>
+            <box>
+              <size>0.06666 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_87_visual">
+          <pose>-2.678916 -0.377297 0.0004 0 0 -0.992061</pose>
+          <geometry>
+            <box>
+              <size>0.068352 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_88_visual">
+          <pose>-2.644947 -0.425837 0.0004 0 0 -0.929289</pose>
+          <geometry>
+            <box>
+              <size>0.070198 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_89_visual">
+          <pose>-2.606899 -0.47372 0.0004 0 0 -0.870381</pose>
+          <geometry>
+            <box>
+              <size>0.072174 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_90_visual">
+          <pose>-2.564832 -0.520873 0.0004 0 0 -0.815196</pose>
+          <geometry>
+            <box>
+              <size>0.074256 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_91_visual">
+          <pose>-2.51881 -0.567223 0.0004 0 0 -0.763545</pose>
+          <geometry>
+            <box>
+              <size>0.076422 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_92_visual">
+          <pose>-2.468904 -0.612698 0.0004 0 0 -0.715204</pose>
+          <geometry>
+            <box>
+              <size>0.078652 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_93_visual">
+          <pose>-2.415191 -0.657228 0.0004 0 0 -0.669934</pose>
+          <geometry>
+            <box>
+              <size>0.080926 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_94_visual">
+          <pose>-2.357754 -0.700745 0.0004 0 0 -0.627496</pose>
+          <geometry>
+            <box>
+              <size>0.083227 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_95_visual">
+          <pose>-2.296681 -0.743181 0.0004 0 0 -0.58765</pose>
+          <geometry>
+            <box>
+              <size>0.085539 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_96_visual">
+          <pose>-2.232067 -0.784471 0.0004 0 0 -0.55017</pose>
+          <geometry>
+            <box>
+              <size>0.087848 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_97_visual">
+          <pose>-2.164012 -0.824552 0.0004 0 0 -0.514843</pose>
+          <geometry>
+            <box>
+              <size>0.090139 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_98_visual">
+          <pose>-2.09262 -0.863362 0.0004 0 0 -0.481468</pose>
+          <geometry>
+            <box>
+              <size>0.092401 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_99_visual">
+          <pose>-2.018001 -0.90084 0.0004 0 0 -0.449863</pose>
+          <geometry>
+            <box>
+              <size>0.094624 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_100_visual">
+          <pose>-1.940271 -0.936929 0.0004 0 0 -0.419858</pose>
+          <geometry>
+            <box>
+              <size>0.096795 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_101_visual">
+          <pose>-1.859548 -0.971574 0.0004 0 0 -0.391299</pose>
+          <geometry>
+            <box>
+              <size>0.098908 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_102_visual">
+          <pose>-1.775959 -1.00472 0.0004 0 0 -0.364046</pose>
+          <geometry>
+            <box>
+              <size>0.100952 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_103_visual">
+          <pose>-1.689631 -1.036317 0.0004 0 0 -0.337971</pose>
+          <geometry>
+            <box>
+              <size>0.102921 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_104_visual">
+          <pose>-1.600698 -1.066316 0.0004 0 0 -0.312955</pose>
+          <geometry>
+            <box>
+              <size>0.104807 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_105_visual">
+          <pose>-1.509296 -1.094671 0.0004 0 0 -0.288894</pose>
+          <geometry>
+            <box>
+              <size>0.106604 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_106_visual">
+          <pose>-1.415568 -1.121339 0.0004 0 0 -0.265689</pose>
+          <geometry>
+            <box>
+              <size>0.108306 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_107_visual">
+          <pose>-1.319656 -1.146277 0.0004 0 0 -0.243252</pose>
+          <geometry>
+            <box>
+              <size>0.109907 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_108_visual">
+          <pose>-1.22171 -1.169447 0.0004 0 0 -0.2215</pose>
+          <geometry>
+            <box>
+              <size>0.111404 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_109_visual">
+          <pose>-1.12188 -1.190815 0.0004 0 0 -0.200358</pose>
+          <geometry>
+            <box>
+              <size>0.11279 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_110_visual">
+          <pose>-1.020321 -1.210346 0.0004 0 0 -0.179756</pose>
+          <geometry>
+            <box>
+              <size>0.114063 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_111_visual">
+          <pose>-0.917188 -1.228011 0.0004 0 0 -0.15963</pose>
+          <geometry>
+            <box>
+              <size>0.115218 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_112_visual">
+          <pose>-0.81264 -1.243783 0.0004 0 0 -0.139919</pose>
+          <geometry>
+            <box>
+              <size>0.116253 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_113_visual">
+          <pose>-0.70684 -1.257636 0.0004 0 0 -0.120566</pose>
+          <geometry>
+            <box>
+              <size>0.117164 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_114_visual">
+          <pose>-0.59995 -1.269551 0.0004 0 0 -0.101517</pose>
+          <geometry>
+            <box>
+              <size>0.11795 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_115_visual">
+          <pose>-0.492135 -1.279508 0.0004 0 0 -0.082722</pose>
+          <geometry>
+            <box>
+              <size>0.118608 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_116_visual">
+          <pose>-0.383561 -1.287492 0.0004 0 0 -0.06413</pose>
+          <geometry>
+            <box>
+              <size>0.119136 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_117_visual">
+          <pose>-0.274395 -1.293491 0.0004 0 0 -0.045696</pose>
+          <geometry>
+            <box>
+              <size>0.119534 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_118_visual">
+          <pose>-0.164806 -1.297495 0.0004 0 0 -0.027374</pose>
+          <geometry>
+            <box>
+              <size>0.119799 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_119_visual">
+          <pose>-0.054964 -1.299499 0.0004 0 0 -0.009117</pose>
+          <geometry>
+            <box>
+              <size>0.119932 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_120_visual">
+          <pose>0.054964 -1.299499 0.0004 0 0 0.009117</pose>
+          <geometry>
+            <box>
+              <size>0.119932 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_121_visual">
+          <pose>0.164806 -1.297495 0.0004 0 0 0.027374</pose>
+          <geometry>
+            <box>
+              <size>0.119799 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_122_visual">
+          <pose>0.274395 -1.293491 0.0004 0 0 0.045696</pose>
+          <geometry>
+            <box>
+              <size>0.119534 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_123_visual">
+          <pose>0.383561 -1.287492 0.0004 0 0 0.06413</pose>
+          <geometry>
+            <box>
+              <size>0.119136 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_124_visual">
+          <pose>0.492135 -1.279508 0.0004 0 0 0.082722</pose>
+          <geometry>
+            <box>
+              <size>0.118608 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_125_visual">
+          <pose>0.59995 -1.269551 0.0004 0 0 0.101517</pose>
+          <geometry>
+            <box>
+              <size>0.11795 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_126_visual">
+          <pose>0.70684 -1.257636 0.0004 0 0 0.120566</pose>
+          <geometry>
+            <box>
+              <size>0.117164 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_127_visual">
+          <pose>0.81264 -1.243783 0.0004 0 0 0.139919</pose>
+          <geometry>
+            <box>
+              <size>0.116253 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_128_visual">
+          <pose>0.917188 -1.228011 0.0004 0 0 0.15963</pose>
+          <geometry>
+            <box>
+              <size>0.115218 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_129_visual">
+          <pose>1.020321 -1.210346 0.0004 0 0 0.179756</pose>
+          <geometry>
+            <box>
+              <size>0.114063 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_130_visual">
+          <pose>1.12188 -1.190815 0.0004 0 0 0.200358</pose>
+          <geometry>
+            <box>
+              <size>0.11279 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_131_visual">
+          <pose>1.22171 -1.169447 0.0004 0 0 0.2215</pose>
+          <geometry>
+            <box>
+              <size>0.111404 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_132_visual">
+          <pose>1.319656 -1.146277 0.0004 0 0 0.243252</pose>
+          <geometry>
+            <box>
+              <size>0.109907 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_133_visual">
+          <pose>1.415568 -1.121339 0.0004 0 0 0.265689</pose>
+          <geometry>
+            <box>
+              <size>0.108306 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_134_visual">
+          <pose>1.509296 -1.094671 0.0004 0 0 0.288894</pose>
+          <geometry>
+            <box>
+              <size>0.106604 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_135_visual">
+          <pose>1.600698 -1.066316 0.0004 0 0 0.312955</pose>
+          <geometry>
+            <box>
+              <size>0.104807 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_136_visual">
+          <pose>1.689631 -1.036317 0.0004 0 0 0.337971</pose>
+          <geometry>
+            <box>
+              <size>0.102921 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_137_visual">
+          <pose>1.775959 -1.00472 0.0004 0 0 0.364046</pose>
+          <geometry>
+            <box>
+              <size>0.100952 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_138_visual">
+          <pose>1.859548 -0.971574 0.0004 0 0 0.391299</pose>
+          <geometry>
+            <box>
+              <size>0.098908 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_139_visual">
+          <pose>1.940271 -0.936929 0.0004 0 0 0.419858</pose>
+          <geometry>
+            <box>
+              <size>0.096795 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_140_visual">
+          <pose>2.018001 -0.90084 0.0004 0 0 0.449863</pose>
+          <geometry>
+            <box>
+              <size>0.094624 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_141_visual">
+          <pose>2.09262 -0.863362 0.0004 0 0 0.481468</pose>
+          <geometry>
+            <box>
+              <size>0.092401 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_142_visual">
+          <pose>2.164012 -0.824552 0.0004 0 0 0.514843</pose>
+          <geometry>
+            <box>
+              <size>0.090139 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_143_visual">
+          <pose>2.232067 -0.784471 0.0004 0 0 0.55017</pose>
+          <geometry>
+            <box>
+              <size>0.087848 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_144_visual">
+          <pose>2.296681 -0.743181 0.0004 0 0 0.58765</pose>
+          <geometry>
+            <box>
+              <size>0.085539 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_145_visual">
+          <pose>2.357754 -0.700745 0.0004 0 0 0.627496</pose>
+          <geometry>
+            <box>
+              <size>0.083227 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_146_visual">
+          <pose>2.415191 -0.657228 0.0004 0 0 0.669934</pose>
+          <geometry>
+            <box>
+              <size>0.080926 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_147_visual">
+          <pose>2.468904 -0.612698 0.0004 0 0 0.715204</pose>
+          <geometry>
+            <box>
+              <size>0.078652 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_148_visual">
+          <pose>2.51881 -0.567223 0.0004 0 0 0.763545</pose>
+          <geometry>
+            <box>
+              <size>0.076422 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_149_visual">
+          <pose>2.564832 -0.520873 0.0004 0 0 0.815196</pose>
+          <geometry>
+            <box>
+              <size>0.074256 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_150_visual">
+          <pose>2.606899 -0.47372 0.0004 0 0 0.870381</pose>
+          <geometry>
+            <box>
+              <size>0.072174 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_151_visual">
+          <pose>2.644947 -0.425837 0.0004 0 0 0.929289</pose>
+          <geometry>
+            <box>
+              <size>0.070198 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_152_visual">
+          <pose>2.678916 -0.377297 0.0004 0 0 0.992061</pose>
+          <geometry>
+            <box>
+              <size>0.068352 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_153_visual">
+          <pose>2.708755 -0.328176 0.0004 0 0 1.058757</pose>
+          <geometry>
+            <box>
+              <size>0.06666 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_154_visual">
+          <pose>2.734417 -0.278548 0.0004 0 0 1.129334</pose>
+          <geometry>
+            <box>
+              <size>0.065149 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_155_visual">
+          <pose>2.755863 -0.228491 0.0004 0 0 1.203611</pose>
+          <geometry>
+            <box>
+              <size>0.063842 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_156_visual">
+          <pose>2.77306 -0.178082 0.0004 0 0 1.281255</pose>
+          <geometry>
+            <box>
+              <size>0.062762 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_157_visual">
+          <pose>2.78598 -0.127398 0.0004 0 0 1.36176</pose>
+          <geometry>
+            <box>
+              <size>0.061932 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_158_visual">
+          <pose>2.794605 -0.076517 0.0004 0 0 1.444454</pose>
+          <geometry>
+            <box>
+              <size>0.061369 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="track_surface_159_visual">
+          <pose>2.798921 -0.025519 0.0004 0 0 1.528525</pose>
+          <geometry>
+            <box>
+              <size>0.061083 0.19 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pit_lane_surface_visual">
+          <pose>0 -1.5075 0.0004 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.19 0.185 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="pit_floor_visual">
+          <pose>0 -1.75 0.0004 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.0003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.0 1</ambient>
+            <diffuse>0.0 0.0 0.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="romi">
+      <pose>0 -1.75 0.035 0 0 -1.5708</pose>
+      
+      <!-- BASE LINK (CHASSIS) -->
+      <link name="base_link">
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0.02 0 0 0</pose>
+          <mass>0.8</mass>
+          <inertia>
+            <ixx>0.00146</ixx>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyy>0.00189</iyy>
+            <iyz>0.0</iyz>
+            <izz>0.00288</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual_base_link">
+          <pose>0.093907 0.101473 -0.056751 0 0 -1.5708</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/chasis.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.2 0.2 0.8 1.0</ambient>
+            <diffuse>0.2 0.2 0.8 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_base_link">
+          <pose>0 0 0.02 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.16 0.14 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+
+      <!-- LEFT WHEEL -->
+      <link name="left_wheel">
+        <pose>0 -0.07 0.035 1.5708 0 0</pose>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>3.125e-05</ixx>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyy>3.125e-05</iyy>
+            <iyz>0.0</iyz>
+            <izz>6.125e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual_left_wheel">
+          <pose>0 0 0 0 1.5708 1.5708</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/wheel.stl</uri>
+              <scale>-0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1.0</ambient>
+            <diffuse>0.1 0.1 0.1 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_left_wheel">
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.015</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>3.0</mu>
+                <mu2>3.0</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000.0</kp>
+                <kd>100.0</kd>
+                <min_depth>0.001</min_depth>
+                <max_vel>1.0</max_vel>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+      </link>
+
+      <joint name="left_wheel_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>left_wheel</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+          <dynamics>
+            <damping>0.01</damping>
+            <friction>0.01</friction>
+          </dynamics>
+        </axis>
+      </joint>
+
+      <!-- RIGHT WHEEL -->
+      <link name="right_wheel">
+        <pose>0 0.07 0.035 1.5708 0 0</pose>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>3.125e-05</ixx>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyy>3.125e-05</iyy>
+            <iyz>0.0</iyz>
+            <izz>6.125e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual_right_wheel">
+          <pose>0 0 0 0 1.5708 1.5708</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/wheel.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1.0</ambient>
+            <diffuse>0.1 0.1 0.1 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_right_wheel">
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.015</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>3.0</mu>
+                <mu2>3.0</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000.0</kp>
+                <kd>100.0</kd>
+                <min_depth>0.001</min_depth>
+                <max_vel>1.0</max_vel>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+      </link>
+
+      <joint name="right_wheel_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>right_wheel</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e16</lower>
+            <upper>1e16</upper>
+          </limit>
+          <dynamics>
+            <damping>0.01</damping>
+            <friction>0.01</friction>
+          </dynamics>
+        </axis>
+      </joint>
+
+      <!-- FRONT CASTER BALL -->
+      <link name="front_caster_ball">
+        <pose>-0.044 0 0.0127 0 0 0</pose>
+        <inertial>
+          <mass>0.0135</mass>
+          <inertia>
+            <ixx>4.34e-07</ixx>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyy>4.34e-07</iyy>
+            <iyz>0.0</iyz>
+            <izz>4.34e-07</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual_front_caster">
+          <geometry>
+            <sphere>
+              <radius>0.0127</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_front_caster">
+          <geometry>
+            <sphere>
+              <radius>0.0127</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+
+      <joint name="front_caster_ball_joint" type="fixed">
+        <parent>base_link</parent>
+        <child>front_caster_ball</child>
+      </joint>
+
+      <!-- REAR CASTER BALL -->
+      <link name="rear_caster_ball">
+        <pose>0.063 0 0.0127 0 0 0</pose>
+        <inertial>
+          <mass>0.0135</mass>
+          <inertia>
+            <ixx>4.34e-07</ixx>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyy>4.34e-07</iyy>
+            <iyz>0.0</iyz>
+            <izz>4.34e-07</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual_rear_caster">
+          <geometry>
+            <sphere>
+              <radius>0.0127</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1.0</ambient>
+            <diffuse>0.9 0.9 0.9 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_rear_caster">
+          <geometry>
+            <sphere>
+              <radius>0.0127</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+
+      <joint name="rear_caster_ball_joint" type="fixed">
+        <parent>base_link</parent>
+        <child>rear_caster_ball</child>
+      </joint>
+
+      <!-- SENSOR MOUNT (OPTIONAL) -->
+      <link name="sensor_mount">
+        <pose>0.0 0 0.04 0 0 0</pose>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>3.667e-05</ixx>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyy>3.667e-05</iyy>
+            <iyz>0.0</iyz>
+            <izz>6.667e-05</izz>
+          </inertia>
+        </inertial>
+      </link>
+
+      <joint name="sensor_mount_joint" type="fixed">
+        <parent>base_link</parent>
+        <child>sensor_mount</child>
+      </joint>
+
+      <!-- IMU LINK (OPTIONAL SENSOR) -->
+      <link name="imu_link">
+        <pose>0.0 0 0.07 0 0 0</pose>
+        <inertial>
+          <mass>0.005</mass>
+          <inertia>
+            <ixx>2.292e-07</ixx>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyy>2.292e-07</iyy>
+            <iyz>0.0</iyz>
+            <izz>4.167e-07</izz>
+          </inertia>
+        </inertial>
+        <visual name="visual_imu">
+          <pose>0.093907 0.101473 -0.126751 0 0 -1.5708</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/control_board.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.7 0.7 0.7 1.0</ambient>
+            <diffuse>0.7 0.7 0.7 1.0</diffuse>
+          </material>
+        </visual>
+        <sensor name="imu_sensor" type="imu">
+          <always_on>1</always_on>
+          <update_rate>100</update_rate>
+          <imu>
+            <angular_velocity>
+              <x>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.01</stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.01</stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.01</stddev>
+                </noise>
+              </z>
+            </angular_velocity>
+            <linear_acceleration>
+              <x>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.01</stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.01</stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.01</stddev>
+                </noise>
+              </z>
+            </linear_acceleration>
+          </imu>
+          <plugin
+            filename="ignition-gazebo-imu-system"
+            name="ignition::gazebo::systems::Imu">
+            <topic>imu</topic>
+          </plugin>
+        </sensor>
+      </link>
+
+      <joint name="imu_joint" type="fixed">
+        <parent>sensor_mount</parent>
+        <child>imu_link</child>
+      </joint>
+
+      <!-- Raspberry Pi Camera Module v2. STL is Z-up with the lens on +Z. -->
+      <link name="camera_link">
+        <pose>-0.083 0 0.060 0 0 3.1416</pose>
+        <inertial>
+          <mass>0.003</mass>
+          <inertia>
+            <ixx>1.8e-07</ixx>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyy>1.8e-07</iyy>
+            <iyz>0.0</iyz>
+            <izz>3.6e-07</izz>
+          </inertia>
+        </inertial>
+        <visual name="pi_camera_v2_body">
+          <!-- Pitch the mesh so the lens faces camera_link +X, which is robot forward. -->
+          <pose>-0.001 0 -0.002469 0 1.5708 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/camera_module_v2.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.75 0.75 0.75 1</diffuse>
+          </material>
+        </visual>
+        <sensor name="pi_camera_v2" type="camera">
+          <always_on>1</always_on>
+          <update_rate>30</update_rate>
+          <visualize>true</visualize>
+          <topic>/model/romi/camera</topic>
+          <camera>
+            <horizontal_fov>1.085595</horizontal_fov>
+            <image>
+              <width>820</width>
+              <height>616</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.05</near>
+              <far>12</far>
+            </clip>
+          </camera>
+        </sensor>
+      </link>
+
+      <joint name="camera_joint" type="fixed">
+        <parent>base_link</parent>
+        <child>camera_link</child>
+      </joint>
+
+      <!-- Romi Encoder Plugin -->
+      <!-- Uses WheelWithEncoder class to model DC motor wheel encoder pairs -->
+      <!-- Implements hybrid approach: cmd_vel sets targets, physics provides feedback -->
+      <plugin
+        filename="libromi_encoder_plugin.so"
+        name="romi::gazebo::RomiEncoderPlugin">
+        <wheel_radius>0.035</wheel_radius>
+        <wheel_base>0.14</wheel_base>
+        <encoder_ticks_per_rotation>1440</encoder_ticks_per_rotation>
+        <control_dt>0.025</control_dt>
+        <pid_kp>0.1613</pid_kp>
+        <pid_ki>12.9032</pid_ki>
+        <pid_kd>0.0</pid_kd>
+        <cmd_vel_topic>/model/romi/cmd_vel</cmd_vel_topic>
+        <odometry_topic>/model/romi/odometry</odometry_topic>
+      </plugin>
+
+    </model>
+
+  </world>
+</sdf>
