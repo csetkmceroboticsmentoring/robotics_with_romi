@@ -32,13 +32,14 @@ def generate_launch_description():
         }.items(),
     )
     
-    # Bridge for cmd_vel and odometry (like the working example)
+    # Bridge cmd_vel, odometry, and the front camera
     bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
         arguments=[
             '/model/romi/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist',
             '/model/romi/odometry@nav_msgs/msg/Odometry@gz.msgs.Odometry',
+            '/model/romi/camera@sensor_msgs/msg/Image[gz.msgs.Image',
         ],
         parameters=[{
             'qos_overrides./model/romi.subscriber.reliability': 'reliable'

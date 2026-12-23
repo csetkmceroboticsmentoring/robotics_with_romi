@@ -294,6 +294,9 @@ The `ros_gz_bridge` in each launch file (`romi_control_aruco.launch.py`, `romi_c
 - `/model/romi/cmd_vel` (Gazebo) ↔ `/model/romi/cmd_vel` (ROS2)
 - `/model/romi/odometry` (Gazebo) ↔ `/model/romi/odometry` (ROS2)
 
+`romi_control_elliptical_track.launch.py` also bridges:
+- `/model/romi/camera` (Gazebo) → `/model/romi/camera` (ROS2)
+
 You can add more bridges as needed in the launch file.
 
 ## Velocity Limits

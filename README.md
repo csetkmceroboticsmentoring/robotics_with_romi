@@ -13,7 +13,7 @@ This repository provides a complete software stack for the Pololu Romi 32U4 robo
 - **Python Simulations**: Interactive simulations using PySide6 and OpenGL for algorithm development and testing
 - **PyBullet Simulations**: Physics-based simulations using PyBullet for realistic robot motion, camera visualization, and stadium environments
 - **ROS2/Gazebo Integration**: ROS2 plugins and Gazebo simulation for integration with the ROS ecosystem
-- **ROS 2 nodes**: Host and Pi packages in `ros2_ws`, including `circle_node`, `waypoint_node`, and `romi_diff_drive`
+- **ROS 2 nodes**: Host and Pi packages in `ros2_ws`, including `circle_node`, `track_auto_node`, `waypoint_node`, and `romi_diff_drive`
 - **Docker Environment**: Containerized ROS2 and Gazebo setup for reproducible development environments
 
 All projects share common robot parameters and control algorithms, allowing seamless transition between simulation and hardware deployment.

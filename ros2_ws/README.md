@@ -14,6 +14,7 @@ ros2_ws/
   cross_compile_ros2_ws.sh      Cross-compile every package for the Pi
   aarch64-ros2-humble.cmake     Cross-compile toolchain file
   circle_node/                  Publish /cmd_vel for a circular path
+  track_auto_node/              Skeleton for camera-based track following
   waypoint_node/                Skeleton for PD waypoint navigation
   romi_diff_drive/              Drive the Romi over I2C on the Pi
   test_node/                    Minimal publisher used to check a Pi build
@@ -24,6 +25,7 @@ ros2_ws/
 | Package | Runs on | Purpose |
 |---|---|---|
 | `circle_node` | Host Gazebo and Pi | Publish a constant `/cmd_vel` at 5 Hz so the robot drives in a circle |
+| `track_auto_node` | Host Gazebo | Skeleton that subscribes to `/model/romi/camera`. Students add the vision controller |
 | `waypoint_node` | Host Gazebo and Pi | Skeleton that queues `/waypoint` goals. Students add the PD controller |
 | `romi_diff_drive` | Pi | Subscribe to `/cmd_vel`, talk to the Romi over I2C, and publish odometry |
 | `test_node` | Host and Pi | Publish `test_chatter` once a second |
@@ -53,6 +55,7 @@ Binaries are written to:
 ```text
 build_host/circle_node/circle_node
 build_host/test_node/test_node
+build_host/track_auto_node/track_auto_node
 build_host/waypoint_node/waypoint_node
 ```
 
@@ -75,6 +78,7 @@ Binaries are written to:
 build_pi/circle_node/circle_node
 build_pi/romi_diff_drive/romi_diff_drive
 build_pi/test_node/test_node
+build_pi/track_auto_node/track_auto_node
 build_pi/waypoint_node/waypoint_node
 ```
 
@@ -104,4 +108,5 @@ Package details:
 
 - [`circle_node/README.md`](circle_node/README.md)
 - [`romi_diff_drive/README.md`](romi_diff_drive/README.md)
+- `track_auto_node/` is a student skeleton for Challenge 1. It subscribes to `/model/romi/camera` and `/model/romi/odometry`, prints each image, and leaves the vision controller unimplemented.
 - `waypoint_node/` is a student skeleton. It queues `/waypoint` goals and leaves the PD controller unimplemented.
