@@ -65,7 +65,6 @@ Application::Application()
 // Setup hardware and initialize robot state
 void Application::init() {
   Romi32U4Buzzer::playNote(NOTE_C(4), 200, 15);  // Startup beep
-  Serial.begin(115200);
   prev_time_ms = 0;
   loop_count_last_hb = 0;
   loop_count = 0;
