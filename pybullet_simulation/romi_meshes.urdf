@@ -242,14 +242,13 @@
   <!-- ========================================== -->
   <link name="camera_link">
     <visual>
-      <!-- Camera box is centered on camera_link; 2mm thickness stays inside the near plane -->
-      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <!-- STL is Z-up with the lens on +Z. Pitch it so the lens faces +X and center it on camera_link. -->
+      <origin xyz="-0.001 0 -0.002469" rpy="0 1.5708 0"/>
       <geometry>
-        <!-- Raspberry Pi Camera Module 2: ~25mm x 24mm, visual thickness 2mm -->
-        <box size="0.002 0.025 0.024"/>
+        <mesh filename="meshes/visual/camera_module_v2.stl" scale="0.001 0.001 0.001"/>
       </geometry>
-      <material name="green">
-        <color rgba="0.1 0.7 0.2 1.0"/>
+      <material name="gray">
+        <color rgba="0.75 0.75 0.75 1.0"/>
       </material>
     </visual>
     <inertial>
