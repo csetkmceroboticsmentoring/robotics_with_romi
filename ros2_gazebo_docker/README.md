@@ -4,7 +4,7 @@ This folder builds a host Docker image for ROS 2 Humble and Gazebo Fortress. Use
 
 The image is based on `osrf/ros:humble-desktop-full` (Ubuntu 22.04). Gazebo Fortress is Ignition Gazebo 6. The `ign` command starts the simulator.
 
-The Raspberry Pi runtime lives in [`../ros2_arm_docker/`](../ros2_arm_docker/). This folder is the desktop simulation environment.
+The Raspberry Pi runtime lives in [`../ros2_arm_docker/`](../ros2_arm_docker/). ROS 2 packages for the Pi live in [`../ros2_ws/`](../ros2_ws/). This folder is the desktop simulation environment.
 
 ## Why use this container
 
@@ -150,15 +150,14 @@ Then follow the launch steps in `romi_gazebo/README.md`. The depot world files u
 
 ## Build a ROS 2 workspace
 
-Inside the container:
+Inside the container, build the packages in [`../ros2_ws/`](../ros2_ws/):
 
 ```bash
-cd /ros2_ws/robotics_with_romi
-colcon build
-source install/setup.bash
+cd /ros2_ws/robotics_with_romi/ros2_ws
+./build_ros2_ws_host.sh
 ```
 
-If `/ros2_ws/install/setup.bash` exists, the entrypoint sources it when the container starts.
+That host build skips `romi_diff_drive`, which is meant to run on the Pi. Use `./cross_compile_ros2_ws.sh` on the WSL or Linux host to build the Pi binaries. Host binaries are written under `ros2_ws/build_host/`. This workspace build does not create an `install/` space.
 
 ## Container environment
 

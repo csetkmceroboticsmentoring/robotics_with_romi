@@ -13,6 +13,7 @@ This repository provides a complete software stack for the Pololu Romi 32U4 robo
 - **Python Simulations**: Interactive simulations using PySide6 and OpenGL for algorithm development and testing
 - **PyBullet Simulations**: Physics-based simulations using PyBullet for realistic robot motion, camera visualization, and stadium environments
 - **ROS2/Gazebo Integration**: ROS2 plugins and Gazebo simulation for integration with the ROS ecosystem
+- **ROS 2 nodes**: Host and Pi packages in `ros2_ws`, including `circle_node`, `waypoint_node`, and `romi_diff_drive`
 - **Docker Environment**: Containerized ROS2 and Gazebo setup for reproducible development environments
 
 All projects share common robot parameters and control algorithms, allowing seamless transition between simulation and hardware deployment.
@@ -36,6 +37,12 @@ ROS2 and Gazebo integration for the Romi robot, including encoder-based odometry
 
 ### 📁 `ros2_gazebo_docker/`
 Docker containerization for ROS2 Humble and Gazebo Fortress development environment. Provides reproducible containerized setup for ROS2 development.
+
+### 📁 `ros2_arm_docker/`
+Docker image and launch scripts for ROS 2 Humble on the Raspberry Pi.
+
+### 📁 `ros2_ws/`
+ROS 2 packages, a host build script, and Pi cross-compile scripts. Host builds skip `romi_diff_drive`, which is meant to run on the Pi. See the [ros2_ws README](ros2_ws/README.md).
 
 ### 📁 `rpi_cross_compile/`
 Introduction to cross-compiling for 64-bit Raspberry Pi OS on WSL or Linux. Copies a sysroot from the Pi with rsync, then builds a hello program and Qt 6 examples. See the [cross-compile README](rpi_cross_compile/README.md).

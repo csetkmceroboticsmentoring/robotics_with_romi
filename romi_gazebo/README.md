@@ -327,4 +327,5 @@ The plugin accepts any `cmd_vel` values, and the motor dynamics model will satur
 - `romi_world.sdf` - Minimal world with plugin configuration
 - `elliptical_track.sdf` - Elliptical track world with plugin configuration
 - `markers/` - ArUco textures and `poses.yaml` ground truth
+- `meshes/visual/` - Romi visual meshes used by the world SDF files
 

@@ -23,13 +23,15 @@ ros2_arm_docker/
   build_ros2_arm_docker.sh        Build (and optionally save) the image
   extract_sysroot.sh              Export the image filesystem as a sysroot
   launch_docker_shell.sh          Start the container on the Pi
+  launch_node.sh                  Run one node binary on the Pi
+  launch_teleop.sh                Start joystick teleop on the Pi
   docker_entrypoint.sh            Source ROS 2 and set ROS_DOMAIN_ID
-  ros2_ws/
-    CMakeLists.txt                Build every package in this workspace
-    aarch64-ros2-humble.cmake     Cross-compile toolchain file
-    cross_compile_ros2_ws.sh      Cross-compile the workspace on the host
-    test_node/                    Example ROS 2 C++ package
+  TELEOP.md                       Joystick setup and daily teleop steps
 ```
+
+The ROS 2 packages and cross-compile scripts live in [`../ros2_ws/`](../ros2_ws/). See the [ros2_ws README](../ros2_ws/README.md).
+
+The Pi does not need this repository. After the image is loaded, copy the launch scripts to `~/robotics_with_romi` on the Pi. The ARM node binaries are copied there too.
 
 ## Build and run the Pi image
 
@@ -46,9 +48,18 @@ Copy `ros2_arm_humble_arm64.tar.gz` to the Pi, then load it once:
 gunzip -c ros2_arm_humble_arm64.tar.gz | docker load
 ```
 
-Start the container on the Pi:
+Copy the launch scripts to the Pi, then start the container there:
 
 ```bash
+ssh pi@<PI_IP> 'mkdir -p ~/robotics_with_romi'
+scp launch_docker_shell.sh launch_node.sh launch_teleop.sh pi@<PI_IP>:~/robotics_with_romi/
+ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/launch_docker_shell.sh ~/robotics_with_romi/launch_node.sh ~/robotics_with_romi/launch_teleop.sh'
+```
+
+On the Pi:
+
+```bash
+cd ~/robotics_with_romi
 ./launch_docker_shell.sh
 ROS_DOMAIN_ID=7 ./launch_docker_shell.sh
 ```
@@ -82,7 +93,7 @@ The temporary container is removed when the script exits.
 
 ### Use during cross-compilation
 
-`ros2_ws/aarch64-ros2-humble.cmake` tells CMake that the target is Linux aarch64 and that the sysroot is `$HOME/sysroot_ros2` unless `SYSROOT_DIR` is set.
+`../ros2_ws/aarch64-ros2-humble.cmake` tells CMake that the target is Linux aarch64 and that the sysroot is `$HOME/sysroot_ros2` unless `SYSROOT_DIR` is set.
 
 During the build:
 
@@ -99,7 +110,7 @@ The result is an ARM aarch64 executable whose shared-library and glibc requireme
 There are two ways to produce ARM binaries from an x86_64 host.
 
 1. **Build inside the ARM container with QEMU.** Docker runs the ARM compilers under emulation. This matches the Pi environment closely, and it is slow for C++ builds.
-2. **Cross-compile on the host.** The host runs the native `aarch64-linux-gnu-g++` cross compiler. CMake reads headers and libraries from a sysroot taken from the ARM image. This is the workflow in `ros2_ws`.
+2. **Cross-compile on the host.** The host runs the native `aarch64-linux-gnu-g++` cross compiler. CMake reads headers and libraries from a sysroot taken from the ARM image. This is the workflow in `../ros2_ws`.
 
 Host cross-compilation is useful because:
 
@@ -113,25 +124,33 @@ Install the cross compiler once:
 sudo apt-get install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
 ```
 
-Extract the sysroot first, then build every package in `ros2_ws`:
+Extract the sysroot first, then build every package in `ros2_ws`. From the repository root:
 
 ```bash
-cd ros2_arm_docker/ros2_ws
+cd ros2_ws
 ./cross_compile_ros2_ws.sh
 ```
 
-Add another node by creating a package folder with `package.xml` and `CMakeLists.txt`. Keep the executable name the same as the package name. The workspace `CMakeLists.txt` picks up every such folder.
+Add another node by creating a package folder with `package.xml` and `CMakeLists.txt`. Keep the executable name the same as the package name. The workspace `CMakeLists.txt` picks up every such folder. Cross-compile builds every package, including `romi_diff_drive`. A native host build is `./build_ros2_ws_host.sh` inside the Gazebo ROS 2 container, and that host build skips `romi_diff_drive`.
 
-Binaries are written to `ros2_ws/build_pi/<package>/<package>`. Copy one to the Pi and run it inside the ROS 2 container:
+Binaries are written to `ros2_ws/build_pi/<package>/<package>`. From `ros2_ws`, copy the binary into the Pi workspace. The container mounts that directory at `/ros2_ws`:
 
 ```bash
-scp build_pi/test_node/test_node pi@<PI_IP>:~/
+scp build_pi/test_node/test_node pi@<PI_IP>:~/robotics_with_romi/test_node
 ```
 
-Inside the container:
+On the Pi:
 
 ```bash
-./test_node
+cd ~/robotics_with_romi
+./launch_node.sh /ros2_ws/test_node
+```
+
+In a second Pi terminal, open another container shell and echo the topic:
+
+```bash
+cd ~/robotics_with_romi
+./launch_docker_shell.sh
 ros2 topic echo /test_chatter
 ```
 

@@ -131,20 +131,23 @@ romi_diff_drive/
 Cross-compile on a WSL or Linux host after the ARM sysroot exists:
 
 ```bash
-cd ros2_arm_docker/ros2_ws
+cd ros2_ws
 ./cross_compile_ros2_ws.sh
 ```
 
 The binary is written to:
 
 ```text
-ros2_arm_docker/ros2_ws/build_pi/romi_diff_drive/romi_diff_drive
+ros2_ws/build_pi/romi_diff_drive/romi_diff_drive
 ```
 
-Copy it to the Pi:
+The Pi does not have this repository. Copy the ARM binary and the launch script into the Pi workspace. From `ros2_ws` on the host:
 
 ```bash
-scp build_pi/romi_diff_drive/romi_diff_drive pi@<PI_IP>:~/
+ssh pi@<PI_IP> 'mkdir -p ~/robotics_with_romi'
+scp build_pi/romi_diff_drive/romi_diff_drive pi@<PI_IP>:~/robotics_with_romi/romi_diff_drive
+scp ../ros2_arm_docker/launch_node.sh ../ros2_arm_docker/launch_docker_shell.sh pi@<PI_IP>:~/robotics_with_romi/
+ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/romi_diff_drive ~/robotics_with_romi/launch_node.sh ~/robotics_with_romi/launch_docker_shell.sh'
 ```
 
 ## Run
@@ -157,23 +160,24 @@ sudo i2cdetect -y 1
 
 Address `0x14` should appear.
 
-Start the ROS 2 container and run the node:
+Start the node on the Pi:
 
 ```bash
-cd ros2_arm_docker
-./launch_docker_shell.sh
-./romi_diff_drive
+cd ~/robotics_with_romi
+./launch_node.sh /ros2_ws/romi_diff_drive
 ```
 
 Override I2C settings if needed:
 
 ```bash
-./romi_diff_drive --ros-args -p i2c_device:=/dev/i2c-1 -p i2c_address:=20
+./launch_node.sh /ros2_ws/romi_diff_drive --ros-args -p i2c_device:=/dev/i2c-1 -p i2c_address:=20
 ```
 
-`launch_docker_shell.sh` passes `/dev/i2c-1` into the container and adds the host `i2c` group, so the node can open the bus as a non-root user. Restart the container after updating `launch_docker_shell.sh`.
+`launch_node.sh` passes `/dev/i2c-1` into the container and adds the host `i2c` group, so the node can open the bus as a non-root user. Copy the script again after updating `launch_node.sh`.
 
 ## Example commands
+
+Run these in a second Pi terminal, inside `./launch_docker_shell.sh`, while `romi_diff_drive` is running.
 
 Drive forward at 0.2 m/s. Use a rate above the 0.5 s timeout:
 

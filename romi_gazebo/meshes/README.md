@@ -1,143 +1,35 @@
 # Romi Robot Mesh Files
 
-This directory contains 3D mesh files for the Pololu Romi robot.
+Visual meshes used by the Gazebo worlds in `romi_gazebo`. The SDF files load these models with `file://` URIs under `meshes/visual/`.
 
-## Directory Structure
+## Directory structure
 
-```
+```text
 meshes/
-├── visual/          # High-detail meshes for visualization
-│   ├── chassis.stl
-│   ├── wheel.stl
-│   └── ball_caster.stl
-└── collision/       # Simplified meshes for collision detection
-    ├── chassis.stl
-    ├── wheel.stl
-    └── ball_caster.stl
+  README.md
+  visual/
+    chasis.stl              Chassis mesh. The filename uses this spelling.
+    wheel.stl               Wheel mesh
+    control_board.stl       Romi 32U4 control board
+    camera_module_v2.stl    Raspberry Pi Camera Module v2
+    floor.obj               Floor mesh used by `aruco_field.sdf`
 ```
 
-## Getting Mesh Files
+There is no `collision/` folder. Collision shapes in the world files are primitive boxes and cylinders.
 
-### Option 1: Download from Pololu
+## Current files
 
-Pololu provides official 3D models:
+| File | Used by |
+|---|---|
+| `visual/chasis.stl` | Romi chassis visual in the Gazebo worlds |
+| `visual/wheel.stl` | Left and right wheel visuals |
+| `visual/control_board.stl` | Control-board visual |
+| `visual/camera_module_v2.stl` | Camera visual. The STL is in millimeters, so the SDF scales it by `0.001` |
+| `visual/floor.obj` | ArUco field floor |
 
-1. **Romi Chassis STEP File:**
-   - URL: https://www.pololu.com/product/3502
-   - Download the STEP file (under "Resources" tab)
-   - Convert STEP to STL using:
-     - FreeCAD (free, open source)
-     - Fusion 360 (free for hobbyists)
-     - Online converters
-
-2. **Ball Caster STEP File:**
-   - URL: https://www.pololu.com/product/3539
-   - Follow same conversion process
-
-### Option 2: Use Existing CAD Models
-
-If you have existing CAD files:
-1. Export/Convert to STL format
-2. Make sure units are in **millimeters** (scale factor 0.001 in URDF)
-3. Orient correctly:
-   - Chassis: Z-up, X-forward
-   - Wheels: Z-axis along rotation axis
-   - Casters: Centered at ball center
-
-### Option 3: Create Simple Meshes
-
-For testing, you can create simple meshes:
-
-**Using FreeCAD (Python Console):**
-
-```python
-import FreeCAD
-import Part
-import Mesh
-
-# Chassis (160mm x 140mm x 40mm box)
-chassis = Part.makeBox(160, 140, 40)
-chassis.translate(FreeCAD.Vector(-80, -70, 0))
-Mesh.export([chassis], 'chassis.stl')
-
-# Wheel (70mm diameter, 15mm width cylinder)
-wheel = Part.makeCylinder(35, 15)
-Mesh.export([wheel], 'wheel.stl')
-
-# Ball Caster (25.4mm diameter sphere)
-ball = Part.makeSphere(12.7)
-Mesh.export([ball], 'ball_caster.stl')
-```
-
-### Option 4: Use Primitive Geometries (Current Setup)
-
-If you don't have mesh files, the current `romi.urdf` uses primitive shapes (boxes, cylinders, spheres) which work fine for simulation and basic visualization.
-
-## File Requirements
-
-- **Format:** STL (ASCII or Binary)
-- **Units:** Millimeters (scale: 0.001 in URDF)
-- **Origin:** Center of part for symmetric parts
-- **Orientation:** Match coordinate conventions:
-  - X: Forward
-  - Y: Left
-  - Z: Up
-
-## Converting STEP to STL
-
-### Using FreeCAD (Free):
-
-```bash
-# Install FreeCAD
-sudo apt install freecad  # Linux
-# Or download from https://www.freecad.org/
-
-# Convert via GUI:
-# 1. Open STEP file
-# 2. Select part in tree
-# 3. File → Export → Select STL
-# 4. Choose binary STL for smaller files
-```
-
-### Using MeshLab (Free):
-
-```bash
-sudo apt install meshlab
-meshlab input.step
-# File → Export Mesh As → STL
-```
-
-### Online Converters:
-
-- https://www.convertcad.com/ (STEP to STL)
-- https://imagetostl.com/convert/file/stp/to/stl
-
-## Using the Mesh URDF
-
-Once you have the mesh files in place:
-
-```bash
-# Copy mesh files to the visual folder
-cp chassis.stl wheel.stl ball_caster.stl meshes/visual/
-
-# Use the mesh version
-cp romi_meshes.urdf romi.urdf
-
-# Reload in RViz2
-ros2 run robot_state_publisher robot_state_publisher \
-  --ros-args -p robot_description:="$(cat romi.urdf)"
-```
+`camera_module_v2.stl` is the same mesh used by `pybullet_simulation/romi_meshes.urdf`.
 
 ## Notes
 
-- **Visual meshes** can be detailed (for appearance)
-- **Collision meshes** should be simplified (for performance)
-- Keep file sizes reasonable (< 1MB per mesh)
-- Binary STL files are more compact than ASCII
-
-## Current Status
-
-⚠️ **Mesh files not included** - You need to obtain/create them using the options above.
-
-For immediate use, stick with `romi.urdf` (geometric primitives) which works without mesh files.
-
+- Keep the `chasis.stl` filename. The world files refer to that name.
+- Gazebo resolves the mesh URIs from the container path `/ros2_ws/robotics_with_romi/romi_gazebo/meshes/visual/`.
