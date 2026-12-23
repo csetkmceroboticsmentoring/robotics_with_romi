@@ -6,9 +6,9 @@
       Origin is the center of the enclosure. +X is east, +Y is north, +Z is up.
       Track width is 0.19 m (wheelbase 0.14 m + 0.05 m).
       Centerline ellipse: semi-major 2.80 m (X), semi-minor 1.30 m (Y).
-      The track is a black painted surface with no curbs.
-      A black square pit on the south side holds the robot at spawn.
-      A short black pit lane joins the pit to the track, with a small gap at the merge.
+      The track is a white painted surface with no curbs.
+      A white square pit on the south side holds the robot at spawn.
+      A short white pit lane joins the pit to the track, with a small gap at the merge.
       The Pi Camera Module v2 publishes on /model/romi/camera.
     -->
 
@@ -100,8 +100,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.62 0.82 0.52 1</ambient>
-            <diffuse>0.62 0.82 0.52 1</diffuse>
+            <ambient>0.32 0.18 0.10 1</ambient>
+            <diffuse>0.32 0.18 0.10 1</diffuse>
           </material>
         </visual>
         <collision name="wall_south_collision">
@@ -192,8 +192,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_01_visual">
@@ -204,8 +204,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_02_visual">
@@ -216,8 +216,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_03_visual">
@@ -228,8 +228,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_04_visual">
@@ -240,8 +240,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_05_visual">
@@ -252,8 +252,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_06_visual">
@@ -264,8 +264,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_07_visual">
@@ -276,8 +276,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_08_visual">
@@ -288,8 +288,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_09_visual">
@@ -300,8 +300,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_10_visual">
@@ -312,8 +312,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_11_visual">
@@ -324,8 +324,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_12_visual">
@@ -336,8 +336,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_13_visual">
@@ -348,8 +348,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_14_visual">
@@ -360,8 +360,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_15_visual">
@@ -372,8 +372,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_16_visual">
@@ -384,8 +384,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_17_visual">
@@ -396,8 +396,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_18_visual">
@@ -408,8 +408,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_19_visual">
@@ -420,8 +420,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_20_visual">
@@ -432,8 +432,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_21_visual">
@@ -444,8 +444,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_22_visual">
@@ -456,8 +456,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_23_visual">
@@ -468,8 +468,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_24_visual">
@@ -480,8 +480,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_25_visual">
@@ -492,8 +492,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_26_visual">
@@ -504,8 +504,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_27_visual">
@@ -516,8 +516,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_28_visual">
@@ -528,8 +528,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_29_visual">
@@ -540,8 +540,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_30_visual">
@@ -552,8 +552,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_31_visual">
@@ -564,8 +564,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_32_visual">
@@ -576,8 +576,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_33_visual">
@@ -588,8 +588,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_34_visual">
@@ -600,8 +600,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_35_visual">
@@ -612,8 +612,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_36_visual">
@@ -624,8 +624,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_37_visual">
@@ -636,8 +636,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_38_visual">
@@ -648,8 +648,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_39_visual">
@@ -660,8 +660,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_40_visual">
@@ -672,8 +672,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_41_visual">
@@ -684,8 +684,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_42_visual">
@@ -696,8 +696,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_43_visual">
@@ -708,8 +708,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_44_visual">
@@ -720,8 +720,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_45_visual">
@@ -732,8 +732,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_46_visual">
@@ -744,8 +744,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_47_visual">
@@ -756,8 +756,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_48_visual">
@@ -768,8 +768,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_49_visual">
@@ -780,8 +780,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_50_visual">
@@ -792,8 +792,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_51_visual">
@@ -804,8 +804,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_52_visual">
@@ -816,8 +816,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_53_visual">
@@ -828,8 +828,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_54_visual">
@@ -840,8 +840,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_55_visual">
@@ -852,8 +852,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_56_visual">
@@ -864,8 +864,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_57_visual">
@@ -876,8 +876,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_58_visual">
@@ -888,8 +888,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_59_visual">
@@ -900,8 +900,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_60_visual">
@@ -912,8 +912,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_61_visual">
@@ -924,8 +924,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_62_visual">
@@ -936,8 +936,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_63_visual">
@@ -948,8 +948,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_64_visual">
@@ -960,8 +960,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_65_visual">
@@ -972,8 +972,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_66_visual">
@@ -984,8 +984,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_67_visual">
@@ -996,8 +996,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_68_visual">
@@ -1008,8 +1008,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_69_visual">
@@ -1020,8 +1020,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_70_visual">
@@ -1032,8 +1032,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_71_visual">
@@ -1044,8 +1044,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_72_visual">
@@ -1056,8 +1056,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_73_visual">
@@ -1068,8 +1068,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_74_visual">
@@ -1080,8 +1080,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_75_visual">
@@ -1092,8 +1092,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_76_visual">
@@ -1104,8 +1104,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_77_visual">
@@ -1116,8 +1116,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_78_visual">
@@ -1128,8 +1128,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_79_visual">
@@ -1140,8 +1140,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_80_visual">
@@ -1152,8 +1152,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_81_visual">
@@ -1164,8 +1164,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_82_visual">
@@ -1176,8 +1176,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_83_visual">
@@ -1188,8 +1188,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_84_visual">
@@ -1200,8 +1200,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_85_visual">
@@ -1212,8 +1212,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_86_visual">
@@ -1224,8 +1224,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_87_visual">
@@ -1236,8 +1236,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_88_visual">
@@ -1248,8 +1248,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_89_visual">
@@ -1260,8 +1260,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_90_visual">
@@ -1272,8 +1272,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_91_visual">
@@ -1284,8 +1284,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_92_visual">
@@ -1296,8 +1296,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_93_visual">
@@ -1308,8 +1308,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_94_visual">
@@ -1320,8 +1320,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_95_visual">
@@ -1332,8 +1332,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_96_visual">
@@ -1344,8 +1344,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_97_visual">
@@ -1356,8 +1356,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_98_visual">
@@ -1368,8 +1368,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_99_visual">
@@ -1380,8 +1380,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_100_visual">
@@ -1392,8 +1392,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_101_visual">
@@ -1404,8 +1404,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_102_visual">
@@ -1416,8 +1416,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_103_visual">
@@ -1428,8 +1428,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_104_visual">
@@ -1440,8 +1440,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_105_visual">
@@ -1452,8 +1452,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_106_visual">
@@ -1464,8 +1464,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_107_visual">
@@ -1476,8 +1476,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_108_visual">
@@ -1488,8 +1488,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_109_visual">
@@ -1500,8 +1500,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_110_visual">
@@ -1512,8 +1512,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_111_visual">
@@ -1524,8 +1524,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_112_visual">
@@ -1536,8 +1536,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_113_visual">
@@ -1548,8 +1548,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_114_visual">
@@ -1560,8 +1560,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_115_visual">
@@ -1572,8 +1572,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_116_visual">
@@ -1584,8 +1584,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_117_visual">
@@ -1596,8 +1596,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_118_visual">
@@ -1608,8 +1608,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_119_visual">
@@ -1620,8 +1620,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_120_visual">
@@ -1632,8 +1632,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_121_visual">
@@ -1644,8 +1644,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_122_visual">
@@ -1656,8 +1656,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_123_visual">
@@ -1668,8 +1668,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_124_visual">
@@ -1680,8 +1680,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_125_visual">
@@ -1692,8 +1692,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_126_visual">
@@ -1704,8 +1704,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_127_visual">
@@ -1716,8 +1716,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_128_visual">
@@ -1728,8 +1728,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_129_visual">
@@ -1740,8 +1740,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_130_visual">
@@ -1752,8 +1752,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_131_visual">
@@ -1764,8 +1764,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_132_visual">
@@ -1776,8 +1776,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_133_visual">
@@ -1788,8 +1788,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_134_visual">
@@ -1800,8 +1800,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_135_visual">
@@ -1812,8 +1812,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_136_visual">
@@ -1824,8 +1824,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_137_visual">
@@ -1836,8 +1836,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_138_visual">
@@ -1848,8 +1848,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_139_visual">
@@ -1860,8 +1860,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_140_visual">
@@ -1872,8 +1872,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_141_visual">
@@ -1884,8 +1884,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_142_visual">
@@ -1896,8 +1896,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_143_visual">
@@ -1908,8 +1908,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_144_visual">
@@ -1920,8 +1920,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_145_visual">
@@ -1932,8 +1932,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_146_visual">
@@ -1944,8 +1944,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_147_visual">
@@ -1956,8 +1956,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_148_visual">
@@ -1968,8 +1968,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_149_visual">
@@ -1980,8 +1980,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_150_visual">
@@ -1992,8 +1992,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_151_visual">
@@ -2004,8 +2004,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_152_visual">
@@ -2016,8 +2016,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_153_visual">
@@ -2028,8 +2028,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_154_visual">
@@ -2040,8 +2040,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_155_visual">
@@ -2052,8 +2052,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_156_visual">
@@ -2064,8 +2064,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_157_visual">
@@ -2076,8 +2076,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_158_visual">
@@ -2088,8 +2088,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="track_surface_159_visual">
@@ -2100,8 +2100,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="pit_lane_surface_visual">
@@ -2112,8 +2112,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
         <visual name="pit_floor_visual">
@@ -2124,8 +2124,8 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.0 0.0 0.0 1</ambient>
-            <diffuse>0.0 0.0 0.0 1</diffuse>
+            <ambient>1.0 1.0 1.0 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
           </material>
         </visual>
       </link>
