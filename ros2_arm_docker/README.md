@@ -10,7 +10,7 @@ ROS 2 depends on a matching Ubuntu release, compiler ABI, Python version, and a 
 
 - **Same runtime on every machine.** The Pi runs the same Humble image that was built or loaded from this folder. Package versions, `RMW_IMPLEMENTATION`, and workspace layout stay consistent.
 - **Host OS can stay independent.** A WSL or Linux host can be Ubuntu 24.04. ROS 2 Humble targets Ubuntu 22.04. The container supplies the 22.04 userspace the Pi image expects.
-- **Repeatable setup.** `Dockerfile` records the ROS packages, Qt6, I2C/GPIO libraries, and build tools. Rebuilding the image recreates that environment without installing ROS 2 on the host.
+- **Repeatable setup.** `Dockerfile` records the ROS packages, Qt6, I2C/GPIO libraries, OpenCV, Ceres Solver, GTSAM, and build tools. Rebuilding the image recreates that environment without installing ROS 2 on the host.
 - **Clean transfer to the Pi.** `./build_ros2_arm_docker.sh --save` writes `ros2_arm_humble_arm64.tar.gz`. On the Pi, `docker load` installs the image once. Later launches reuse it.
 - **Hardware access without installing ROS on the Pi OS.** `./launch_docker_shell.sh` starts the container with host networking and, when present, `/dev/i2c-1` and `/dev/gpiomem`.
 - **Runtime configuration stays outside the image.** `ROS_DOMAIN_ID` defaults to `42` and can be overridden when the container starts.

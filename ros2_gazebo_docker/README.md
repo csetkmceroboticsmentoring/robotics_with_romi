@@ -198,6 +198,7 @@ The container user matches the host UID and GID and has passwordless `sudo`.
 - `ros-humble-rviz2`
 - `ros-humble-xacro`
 - `ros-humble-urdf`
+- `ros-humble-gtsam`
 
 ### Gazebo
 
@@ -207,6 +208,7 @@ The container user matches the host UID and GID and has passwordless `sudo`.
 
 - Qt 6: `qt6-base-dev`, `libqt6opengl6-dev`, `libqt6serialport6-dev`
 - OpenGL: `libgl1-mesa-dev`, `libglu1-mesa-dev`
+- Ceres Solver: `libceres-dev`
 - `build-essential`, `git`, `python3-colcon-common-extensions`, `python3-vcstool`
 - Python packages: `transforms3d`, `pyyaml`
 

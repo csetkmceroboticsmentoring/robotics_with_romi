@@ -40,6 +40,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-humble-teleop-twist-joy \
     ros-humble-tf2-ros \
     ros-humble-tf2-tools \
+    ros-humble-cv-bridge \
+    ros-humble-gtsam \
     # Raspberry Pi hardware access
     i2c-tools \
     libi2c-dev \
@@ -54,6 +56,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libqt6opengl6-dev \
     libqt6serialport6-dev \
     libeigen3-dev \
+    # OpenCV, Ceres Solver, and related development files
+    libopencv-dev \
+    python3-opencv \
+    libceres-dev \
     # Build tools
     python3-pip \
     python3-colcon-common-extensions \

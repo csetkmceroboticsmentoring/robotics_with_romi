@@ -49,6 +49,10 @@ RUN apt-get update && apt-get install -y \
     # OpenGL development libraries (for helper_opengl)
     libgl1-mesa-dev \
     libglu1-mesa-dev \
+    # Ceres Solver for nonlinear least-squares optimization
+    libceres-dev \
+    # GTSAM for factor-graph optimization
+    ros-humble-gtsam \
     # Build tools and utilities
     python3-pip \
     python3-colcon-common-extensions \
