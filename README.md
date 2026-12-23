@@ -41,7 +41,7 @@ Docker containerization for ROS2 Humble and Gazebo Fortress development environm
 Introduction to cross-compiling for 64-bit Raspberry Pi OS on WSL or Linux. Copies a sysroot from the Pi with rsync, then builds a hello program and Qt 6 examples. See the [cross-compile README](rpi_cross_compile/README.md).
 
 ### 📁 `cad/`
-CAD models and designs for the Pololu Romi robot. Includes FreeCAD models with STEP files of the Pololu Romi robot, Raspberry Pi, and A1M28 Lidar. See the [CAD README](cad/README.md) for more details.
+CAD models and designs for the Pololu Romi robot. Includes FreeCAD models of the Romi base with Raspberry Pi Zero 2 W, the camera mount, and the earlier Raspberry Pi 4 plus RPLIDAR A1M8 assembly. See the [CAD README](cad/README.md) for more details.
 
 ---
 
@@ -98,6 +98,9 @@ python inverse_kinematics.py
 
 # Run camera-enabled simulation
 python inverse_kinematics_cam_viz.py
+
+# Inspect URDF mesh alignment
+python inspect_alignment.py
 ```
 
 ---

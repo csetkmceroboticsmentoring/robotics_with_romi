@@ -113,6 +113,7 @@ The simulation depends on the `python_simulations` package in the workspace root
    ├── pybullet_simulation/
    │   ├── inverse_kinematics.py          # Basic simulation (no camera)
    │   ├── inverse_kinematics_cam_viz.py  # Simulation with camera visualization
+   │   ├── inspect_alignment.py           # Static URDF alignment viewer
    │   ├── motion_controller.py
    │   └── romi_meshes.urdf
    └── python_simulations/
@@ -123,7 +124,7 @@ The simulation depends on the `python_simulations` package in the workspace root
 
 ### Running the Simulation
 
-There are two simulation scripts available:
+There are three simulation scripts available:
 
 **1. Basic Simulation (no camera):**
 ```bash
@@ -147,6 +148,14 @@ The camera visualization version includes:
 - Camera image capture from robot's perspective
 - Stadium ground environment (instead of simple plane)
 - RGB buffer preview window (can be disabled)
+
+**3. URDF Alignment Inspector:**
+```bash
+# From pybullet_simulation directory
+python inspect_alignment.py
+```
+
+The inspector loads `romi_meshes.urdf` as a fixed model and overlays axes, wheel axles, caster positions, and mesh bounding boxes. Press `R` to reload the URDF after editing origins.
 
 ### Controls
 
@@ -233,13 +242,15 @@ pybullet_simulation/
 ├── __init__.py                    # Package initialization
 ├── inverse_kinematics.py          # Basic simulation (no camera)
 ├── inverse_kinematics_cam_viz.py # Simulation with camera visualization
+├── inspect_alignment.py           # Static URDF alignment viewer
 ├── motion_controller.py            # Waypoint following controller
 ├── romi_meshes.urdf               # Robot URDF model (includes Raspberry Pi Camera Module 2)
 └── meshes/
     └── visual/                     # 3D mesh files
         ├── chasis.stl
         ├── control_board.stl
-        └── wheel.stl
+        ├── wheel.stl
+        └── camera_module_v2.stl
 ```
 
 ## Architecture
