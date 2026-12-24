@@ -128,7 +128,14 @@ romi_diff_drive/
 
 ## Build
 
-Cross-compile on a WSL or Linux host after the ARM sysroot exists:
+On a WSL or Linux host, install the ARM cross compilers once if they are not already present:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y build-essential cmake gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
+```
+
+Then cross-compile after the ARM sysroot exists:
 
 ```bash
 cd ros2_ws
@@ -141,13 +148,13 @@ The binary is written to:
 ros2_ws/build_pi/romi_diff_drive/romi_diff_drive
 ```
 
-The Pi does not have this repository. Copy the ARM binary and the launch script into the Pi workspace. From `ros2_ws` on the host:
+Create the folder `robotics_with_romi` in the Pi home directory. Copy the ARM binary into that folder. The launch scripts mount that directory at `/ros2_ws`. Copy the launch scripts to the Pi home directory. From `ros2_ws` on the host:
 
 ```bash
 ssh pi@<PI_IP> 'mkdir -p ~/robotics_with_romi'
 scp build_pi/romi_diff_drive/romi_diff_drive pi@<PI_IP>:~/robotics_with_romi/romi_diff_drive
-scp ../ros2_arm_docker/launch_node.sh ../ros2_arm_docker/launch_docker_shell.sh pi@<PI_IP>:~/robotics_with_romi/
-ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/romi_diff_drive ~/robotics_with_romi/launch_node.sh ~/robotics_with_romi/launch_docker_shell.sh'
+scp ../ros2_arm_docker/launch_node.sh ../ros2_arm_docker/launch_docker_shell.sh pi@<PI_IP>:~/
+ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/romi_diff_drive ~/launch_node.sh ~/launch_docker_shell.sh'
 ```
 
 ## Run
@@ -163,7 +170,7 @@ Address `0x14` should appear.
 Start the node on the Pi:
 
 ```bash
-cd ~/robotics_with_romi
+cd ~
 ./launch_node.sh /ros2_ws/romi_diff_drive
 ```
 

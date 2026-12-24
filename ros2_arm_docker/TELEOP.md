@@ -58,7 +58,7 @@ ls -l /dev/input/js0
 
 The Pi image must include `ros-humble-joy` and `ros-humble-teleop-twist-joy`. Rebuild and reload the image after those packages are added to the Dockerfile.
 
-`launch_docker_shell.sh` mounts `/dev/input` and adds the host `i2c` and `input` groups. The Pi does not have this repository. Copy `launch_teleop.sh` and `launch_docker_shell.sh` to `~/robotics_with_romi` on the Pi before launching.
+`launch_docker_shell.sh` mounts `/dev/input` and adds the host `i2c` and `input` groups. Create the folder `robotics_with_romi` in the Pi home directory. Copy `launch_teleop.sh` and `launch_docker_shell.sh` to the Pi home directory before launching. The container mounts `$HOME/robotics_with_romi` at `/ros2_ws`.
 
 ### Build and copy `romi_diff_drive`
 
@@ -77,13 +77,13 @@ The binary is written to:
 ros2_ws/build_pi/romi_diff_drive/romi_diff_drive
 ```
 
-From `ros2_ws` on the host, copy the binary and the teleop script into the Pi workspace so the container sees the node as `/ros2_ws/romi_diff_drive`:
+Create the folder `robotics_with_romi` in the Pi home directory. From `ros2_ws` on the host, copy the binary into that folder so the container sees the node as `/ros2_ws/romi_diff_drive`. Copy the teleop scripts to the Pi home directory:
 
 ```bash
 ssh pi@<PI_IP> 'mkdir -p ~/robotics_with_romi'
 scp build_pi/romi_diff_drive/romi_diff_drive pi@<PI_IP>:~/robotics_with_romi/romi_diff_drive
-scp ../ros2_arm_docker/launch_teleop.sh ../ros2_arm_docker/launch_docker_shell.sh pi@<PI_IP>:~/robotics_with_romi/
-ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/romi_diff_drive ~/robotics_with_romi/launch_teleop.sh ~/robotics_with_romi/launch_docker_shell.sh'
+scp ../ros2_arm_docker/launch_teleop.sh ../ros2_arm_docker/launch_docker_shell.sh pi@<PI_IP>:~/
+ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/romi_diff_drive ~/launch_teleop.sh ~/launch_docker_shell.sh'
 ```
 
 Rebuild and copy the node again after any change to `romi_diff_drive`. Copy the scripts again after a script change.
@@ -100,7 +100,7 @@ ls -l /dev/input/js0
 2. From the Pi shell, start teleop:
 
 ```bash
-cd ~/robotics_with_romi
+cd ~
 ./launch_teleop.sh
 ```
 

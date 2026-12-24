@@ -51,13 +51,25 @@ set(_sysroot_rpath_link
   "-Wl,-rpath-link,${SYSROOT_DIR}/opt/ros/humble/lib -Wl,-rpath-link,${SYSROOT_DIR}/usr/lib/aarch64-linux-gnu"
 )
 set(CMAKE_EXE_LINKER_FLAGS_INIT
-  "--sysroot=${SYSROOT_DIR} ${_sysroot_lib_dirs} ${_sysroot_rpath_link} -nostdlib++"
+  "--sysroot=${SYSROOT_DIR} ${_sysroot_lib_dirs} ${_sysroot_rpath_link}"
 )
 set(CMAKE_SHARED_LINKER_FLAGS_INIT
-  "--sysroot=${SYSROOT_DIR} ${_sysroot_lib_dirs} ${_sysroot_rpath_link} -nostdlib++"
+  "--sysroot=${SYSROOT_DIR} ${_sysroot_lib_dirs} ${_sysroot_rpath_link}"
 )
 # Link sysroot libstdc++ at the end so --as-needed does not drop it.
-set(CMAKE_CXX_STANDARD_LIBRARIES "${_sysroot_libstdcxx} -lm")
+# -nostdlib++ keeps a newer host cross libstdc++ from being pulled in, but GCC
+# added that flag in version 13. Ubuntu 22.04 GCC 11 rejects it, and gcc rejects
+# it for C links on every version.
+set(_cxx_standard_libraries "${_sysroot_libstdcxx} -lm")
+execute_process(
+  COMMAND ${CMAKE_CXX_COMPILER} -dumpfullversion
+  OUTPUT_VARIABLE _cxx_fullver
+  OUTPUT_STRIP_TRAILING_WHITESPACE
+)
+if(_cxx_fullver VERSION_GREATER_EQUAL 13)
+  set(_cxx_standard_libraries "-nostdlib++ ${_cxx_standard_libraries}")
+endif()
+set(CMAKE_CXX_STANDARD_LIBRARIES "${_cxx_standard_libraries}")
 set(CMAKE_LIBRARY_PATH
   "${SYSROOT_DIR}/usr/lib/aarch64-linux-gnu"
   "${SYSROOT_DIR}/opt/ros/humble/lib"

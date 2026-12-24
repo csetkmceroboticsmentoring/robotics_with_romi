@@ -79,11 +79,18 @@ Without the remap, Gazebo never receives the Twist and the robot stays still.
 
 ## Run on the Pi with `romi_diff_drive`
 
-The Pi does not have this repository. Build the ARM binaries on the host, then copy the nodes and the launch script to the Pi. `romi_diff_drive` subscribes to `/cmd_vel`, so `circle_node` can publish that topic directly. Upload `arduino/velocity_control_i2c` first. The Pi also needs Docker and the `ros2_arm:humble` image.
+Create the folder `robotics_with_romi` in the Pi home directory. Build the ARM binaries on the host, then copy the nodes into that folder. Copy the launch script to the Pi home directory. `romi_diff_drive` subscribes to `/cmd_vel`, so `circle_node` can publish that topic directly. Upload `arduino/velocity_control_i2c` first. The Pi also needs Docker and the `ros2_arm:humble` image.
 
 ### 1. Cross-compile on the host
 
-On WSL or Linux, after the ARM sysroot exists:
+On WSL or Linux, install the ARM cross compilers once if they are not already present:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y build-essential cmake gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
+```
+
+Then, after the ARM sysroot exists:
 
 ```bash
 cd ros2_ws
@@ -99,14 +106,14 @@ ros2_ws/build_pi/romi_diff_drive/romi_diff_drive
 
 ### 2. Copy the nodes and script to the Pi
 
-From the repository root on the host:
+Create the folder `robotics_with_romi` in the Pi home directory. From the repository root on the host, copy the binaries into that folder and the launch script to the Pi home directory:
 
 ```bash
 ssh pi@<PI_IP> 'mkdir -p ~/robotics_with_romi'
 scp ros2_ws/build_pi/romi_diff_drive/romi_diff_drive pi@<PI_IP>:~/robotics_with_romi/romi_diff_drive
 scp ros2_ws/build_pi/circle_node/circle_node pi@<PI_IP>:~/robotics_with_romi/circle_node
-scp ros2_arm_docker/launch_node.sh pi@<PI_IP>:~/robotics_with_romi/launch_node.sh
-ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/romi_diff_drive ~/robotics_with_romi/circle_node ~/robotics_with_romi/launch_node.sh'
+scp ros2_arm_docker/launch_node.sh pi@<PI_IP>:~/
+ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/romi_diff_drive ~/robotics_with_romi/circle_node ~/launch_node.sh'
 ```
 
 Replace `pi@<PI_IP>` with the Pi user and address. The copied files are enough to run the nodes. Source folders such as `ros2_ws` and `ros2_arm_docker` stay on the host.
@@ -126,14 +133,14 @@ Address `0x14` should appear.
 Start `romi_diff_drive` in one Pi terminal:
 
 ```bash
-cd ~/robotics_with_romi
+cd ~
 ./launch_node.sh /ros2_ws/romi_diff_drive
 ```
 
 Start `circle_node` in a second Pi terminal:
 
 ```bash
-cd ~/robotics_with_romi
+cd ~
 ./launch_node.sh /ros2_ws/circle_node
 ```
 

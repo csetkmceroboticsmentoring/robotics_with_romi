@@ -31,11 +31,36 @@ ros2_arm_docker/
 
 The ROS 2 packages and cross-compile scripts live in [`../ros2_ws/`](../ros2_ws/). See the [ros2_ws README](../ros2_ws/README.md).
 
-The Pi does not need this repository. After the image is loaded, copy the launch scripts to `~/robotics_with_romi` on the Pi. The ARM node binaries are copied there too.
+Create the folder `robotics_with_romi` in the Pi home directory. Copy the ARM node binaries into that folder. Copy the launch scripts to the Pi home directory. `launch_docker_shell.sh` mounts `$HOME/robotics_with_romi` at `/ros2_ws` inside the container.
 
 ## Build and run the Pi image
 
-On WSL or Linux, with Docker Buildx and ARM64 emulation available:
+On an x86_64 WSL or Linux host, Docker needs ARM64 emulation before it can build the Pi image. Docker and Buildx are enough for a native `linux/amd64` build. They cannot run `linux/arm64` steps until a QEMU user-mode handler is registered.
+
+Register ARM64 emulation once:
+
+```bash
+docker run --privileged --rm tonistiigi/binfmt --install arm64
+```
+
+That command pulls the `tonistiigi/binfmt` image and installs the `qemu-aarch64` handler. Confirm Buildx can target ARM64:
+
+```bash
+docker buildx inspect --bootstrap
+```
+
+The platforms line should include `linux/arm64`. If WSL or Docker is restarted and the build later reports that it cannot build `linux/arm64`, run the `binfmt --install arm64` command again.
+
+The same emulation can also come from host packages:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y qemu-user-static binfmt-support
+```
+
+On WSL, those packages often leave Buildx without `linux/arm64`. Prefer the `tonistiigi/binfmt` command above.
+
+Then build and save the image:
 
 ```bash
 cd ros2_arm_docker
@@ -48,18 +73,24 @@ Copy `ros2_arm_humble_arm64.tar.gz` to the Pi, then load it once:
 gunzip -c ros2_arm_humble_arm64.tar.gz | docker load
 ```
 
-Copy the launch scripts to the Pi, then start the container there:
+Create the folder `robotics_with_romi` in the Pi home directory:
+
+```bash
+mkdir -p ~/robotics_with_romi
+```
+
+From the host, copy the launch scripts to the Pi home directory, then start the container on the Pi:
 
 ```bash
 ssh pi@<PI_IP> 'mkdir -p ~/robotics_with_romi'
-scp launch_docker_shell.sh launch_node.sh launch_teleop.sh pi@<PI_IP>:~/robotics_with_romi/
-ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/launch_docker_shell.sh ~/robotics_with_romi/launch_node.sh ~/robotics_with_romi/launch_teleop.sh'
+scp launch_docker_shell.sh launch_node.sh launch_teleop.sh pi@<PI_IP>:~/
+ssh pi@<PI_IP> 'chmod +x ~/launch_docker_shell.sh ~/launch_node.sh ~/launch_teleop.sh'
 ```
 
 On the Pi:
 
 ```bash
-cd ~/robotics_with_romi
+cd ~
 ./launch_docker_shell.sh
 ROS_DOMAIN_ID=7 ./launch_docker_shell.sh
 ```
@@ -118,10 +149,18 @@ Host cross-compilation is useful because:
 - The produced binary still links against the Pi image libraries: glibc 2.35, ROS 2 Humble, and the image `libstdc++`.
 - The host does not need a full ROS 2 Humble install. CMake uses ament Python modules from the sysroot.
 
-Install the cross compiler once:
+Install the cross compiler and build tools once on the WSL or Linux host:
 
 ```bash
-sudo apt-get install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
+sudo apt-get update
+sudo apt-get install -y build-essential cmake gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
+```
+
+`gcc-aarch64-linux-gnu` provides `aarch64-linux-gnu-gcc`. `g++-aarch64-linux-gnu` provides `aarch64-linux-gnu-g++`. Confirm both compilers:
+
+```bash
+aarch64-linux-gnu-gcc --version
+aarch64-linux-gnu-g++ --version
 ```
 
 Extract the sysroot first, then build every package in `ros2_ws`. From the repository root:
@@ -133,7 +172,7 @@ cd ros2_ws
 
 Add another node by creating a package folder with `package.xml` and `CMakeLists.txt`. Keep the executable name the same as the package name. The workspace `CMakeLists.txt` picks up every such folder. Cross-compile builds every package, including `romi_diff_drive`. A native host build is `./build_ros2_ws_host.sh` inside the Gazebo ROS 2 container, and that host build skips `romi_diff_drive`.
 
-Binaries are written to `ros2_ws/build_pi/<package>/<package>`. From `ros2_ws`, copy the binary into the Pi workspace. The container mounts that directory at `/ros2_ws`:
+Binaries are written to `ros2_ws/build_pi/<package>/<package>`. Create the folder `robotics_with_romi` in the Pi home directory, then copy the binary into that folder. The container mounts that directory at `/ros2_ws`:
 
 ```bash
 scp build_pi/test_node/test_node pi@<PI_IP>:~/robotics_with_romi/test_node
@@ -142,14 +181,14 @@ scp build_pi/test_node/test_node pi@<PI_IP>:~/robotics_with_romi/test_node
 On the Pi:
 
 ```bash
-cd ~/robotics_with_romi
+cd ~
 ./launch_node.sh /ros2_ws/test_node
 ```
 
 In a second Pi terminal, open another container shell and echo the topic:
 
 ```bash
-cd ~/robotics_with_romi
+cd ~
 ./launch_docker_shell.sh
 ros2 topic echo /test_chatter
 ```

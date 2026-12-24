@@ -2,7 +2,7 @@
 
 ROS 2 Humble workspace for the Romi. It holds the C++ packages, a host build script, and a Raspberry Pi cross-compile script.
 
-The WSL or Linux host builds the binaries. The Pi does not need this source tree. Copy the ARM executables and the launch scripts to the Pi to run them.
+The WSL or Linux host builds the binaries. Create the folder `robotics_with_romi` in the Pi home directory and copy the ARM executables into that folder. Copy the launch scripts to the Pi home directory.
 
 ## Layout
 
@@ -63,7 +63,21 @@ To drive the simulated Romi, launch Gazebo and remap `/cmd_vel` to `/model/romi/
 
 ## Pi cross-compile
 
-Cross-compile on the WSL or Linux host. The host needs `aarch64-linux-gnu-g++` and the ARM sysroot from [`../ros2_arm_docker/`](../ros2_arm_docker/).
+Cross-compile on the WSL or Linux host. Install the ARM cross compilers and build tools once:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y build-essential cmake gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
+```
+
+`gcc-aarch64-linux-gnu` provides `aarch64-linux-gnu-gcc`. `g++-aarch64-linux-gnu` provides `aarch64-linux-gnu-g++`. `build-essential` provides `make`. Confirm the compilers are on `PATH`:
+
+```bash
+aarch64-linux-gnu-gcc --version
+aarch64-linux-gnu-g++ --version
+```
+
+The host also needs the ARM sysroot from [`../ros2_arm_docker/`](../ros2_arm_docker/). Build the `linux/arm64` image first, then extract the sysroot and compile:
 
 ```bash
 cd ros2_arm_docker
@@ -84,22 +98,22 @@ build_pi/waypoint_node/waypoint_node
 
 ## Copy and run on the Pi
 
-The Pi does not have this repository. From `ros2_ws` on the host, copy the ARM binaries and `launch_node.sh`:
+Create the folder `robotics_with_romi` in the Pi home directory. Copy the ARM binaries into that folder. The launch scripts mount that directory at `/ros2_ws`. Copy the launch scripts to the Pi home directory. From `ros2_ws` on the host:
 
 ```bash
 ssh pi@<PI_IP> 'mkdir -p ~/robotics_with_romi'
 scp build_pi/romi_diff_drive/romi_diff_drive pi@<PI_IP>:~/robotics_with_romi/romi_diff_drive
 scp build_pi/circle_node/circle_node pi@<PI_IP>:~/robotics_with_romi/circle_node
-scp ../ros2_arm_docker/launch_node.sh pi@<PI_IP>:~/robotics_with_romi/launch_node.sh
-ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/romi_diff_drive ~/robotics_with_romi/circle_node ~/robotics_with_romi/launch_node.sh'
+scp ../ros2_arm_docker/launch_node.sh pi@<PI_IP>:~/
+ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/romi_diff_drive ~/robotics_with_romi/circle_node ~/launch_node.sh'
 ```
 
-For joystick teleop, also copy `launch_teleop.sh`. See [`../ros2_arm_docker/TELEOP.md`](../ros2_arm_docker/TELEOP.md).
+For joystick teleop, also copy `launch_teleop.sh` to the Pi home directory. See [`../ros2_arm_docker/TELEOP.md`](../ros2_arm_docker/TELEOP.md).
 
 On the Pi, start each node in its own terminal:
 
 ```bash
-cd ~/robotics_with_romi
+cd ~
 ./launch_node.sh /ros2_ws/romi_diff_drive
 ./launch_node.sh /ros2_ws/circle_node
 ```
