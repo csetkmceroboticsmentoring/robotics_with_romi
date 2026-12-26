@@ -104,6 +104,8 @@ If that APK path does not exist, use the exact path printed by `build_apk.sh`.
 
 On the phone, open **Sensors Showcase**. The app shows views for the accelerometer, compass, gyroscope, magnetometer, and proximity sensor. Tilt or move the phone to see the values change.
 
+![Sensors Showcase running on an Android phone](qt_sensors.gif)
+
 Watch logs with:
 
 ```bash
