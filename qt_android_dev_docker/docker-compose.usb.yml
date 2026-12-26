@@ -1,0 +1,4 @@
+services:
+  qt_android:
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb

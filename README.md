@@ -38,6 +38,9 @@ ROS2 and Gazebo integration for the Romi robot, including encoder-based odometry
 ### 📁 `ros2_gazebo_docker/`
 Docker containerization for ROS2 Humble and Gazebo Fortress development environment. Provides reproducible containerized setup for ROS2 development.
 
+### 📁 `qt_android_dev_docker/`
+Docker image for Qt 6.12 Android development. Builds apps for an `arm64-v8a` phone with the matching JDK, SDK, NDK, and `adb`. See the [Qt Android Docker README](qt_android_dev_docker/README.md).
+
 ### 📁 `ros2_arm_docker/`
 Docker image and launch scripts for ROS 2 Humble on the Raspberry Pi.
 

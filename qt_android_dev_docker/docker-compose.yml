@@ -1,0 +1,40 @@
+services:
+  qt_android:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        USERNAME: ${USER:-qtandroid}
+        USER_UID: ${UID:-1000}
+        USER_GID: ${GID:-1000}
+    image: qt_android_dev:6.12
+    container_name: qt_android_dev_container
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /workspace
+    volumes:
+      # Repository root, so apps in this project can be built from the container.
+      - ${REPO_ROOT:-..}:/workspace:rw
+      # Persist Gradle downloads and the debug keystore across container recreations.
+      - gradle_home:/home/${USER:-qtandroid}/.gradle
+      - android_home:/home/${USER:-qtandroid}/.android
+      # Host ADB keys, when present, so a previously authorized phone stays authorized.
+      - ${HOME}/.android:/home/${USER:-qtandroid}/.host-android:rw
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+      - ANDROID_SDK_ROOT=/opt/android-sdk
+      - ANDROID_HOME=/opt/android-sdk
+      - ANDROID_NDK_ROOT=/opt/android-sdk/ndk/30.0.16248370
+      - QT_HOST_PATH=/opt/Qt/6.12.1/gcc_64
+      - QT_ANDROID_PATH=/opt/Qt/6.12.1/android_arm64_v8a
+      - JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+    network_mode: host
+    privileged: true
+    stdin_open: true
+    tty: true
+    # USB phones appear here after usbipd attach on WSL, or on native Linux.
+    # The launch script adds this mount only when the host path exists.
+
+volumes:
+  gradle_home:
+  android_home:
