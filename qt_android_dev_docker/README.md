@@ -2,6 +2,8 @@
 
 This folder builds a Docker image for developing Qt 6 apps and installing them on an Android phone. Use it on WSL or Linux so the host does not need a local Qt, JDK, Android SDK, or NDK install.
 
+For why this repository uses Qt on the phone, see [WHY_QT_ON_ANDROID.md](WHY_QT_ON_ANDROID.md).
+
 The image is based on Ubuntu 24.04 and matches the Qt 6.12 Android requirements:
 
 | Tool | Version |
@@ -32,6 +34,7 @@ qt_android_dev_docker/
   verify_setup.sh                 Check the toolchain inside the container
   sample_hello_qt/                Minimal Qt Quick app used to test the image
   README.md                       This file
+  WHY_QT_ON_ANDROID.md            Why this repository uses Qt on an Android phone
   QT_SENSORS_EXAMPLE.md           Build and install the Qt Sensors Showcase example
 ```
 
