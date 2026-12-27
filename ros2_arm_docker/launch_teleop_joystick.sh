@@ -12,10 +12,10 @@
 # /dev/i2c-1, /dev/input, and the host i2c/input groups.
 #
 # Usage:
-#   ./launch_teleop.sh
-#   ./launch_teleop.sh /ros2_ws/romi_diff_drive
-#   ROS_DOMAIN_ID=7 ./launch_teleop.sh
-#   LINEAR_SCALE=0.20 ANGULAR_SCALE=2.0 ./launch_teleop.sh
+#   ./launch_teleop_joystick.sh
+#   ./launch_teleop_joystick.sh /ros2_ws/romi_diff_drive
+#   ROS_DOMAIN_ID=7 ./launch_teleop_joystick.sh
+#   LINEAR_SCALE=0.20 ANGULAR_SCALE=2.0 ./launch_teleop_joystick.sh
 #
 # Stop teleop with Ctrl+C. The script then stops every node and removes
 # the container.
@@ -53,7 +53,7 @@ JOY_DEADZONE="${JOY_DEADZONE:-0.3}"
 
 usage() {
   cat <<'EOF'
-Usage: ./launch_teleop.sh [drive-node-path]
+Usage: ./launch_teleop_joystick.sh [drive-node-path]
 
 Start the ROS 2 container and launch joystick teleop for the Romi.
 

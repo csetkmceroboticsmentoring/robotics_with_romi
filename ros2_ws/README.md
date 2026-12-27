@@ -108,7 +108,7 @@ scp ../ros2_arm_docker/launch_node.sh pi@<PI_IP>:~/
 ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/romi_diff_drive ~/robotics_with_romi/circle_node ~/launch_node.sh'
 ```
 
-For joystick teleop, also copy `launch_teleop.sh` to the Pi home directory. See [`../ros2_arm_docker/TELEOP.md`](../ros2_arm_docker/TELEOP.md).
+For teleop, also copy `launch_teleop_joystick.sh` or `launch_teleop_keyboard.sh` to the Pi home directory. See [`../ros2_arm_docker/TELEOP.md`](../ros2_arm_docker/TELEOP.md).
 
 On the Pi, start each node in its own terminal:
 
@@ -116,6 +116,14 @@ On the Pi, start each node in its own terminal:
 cd ~
 ./launch_node.sh /ros2_ws/romi_diff_drive
 ./launch_node.sh /ros2_ws/circle_node
+```
+
+To drive with a controller or the keyboard, start one teleop script instead:
+
+```bash
+cd ~
+./launch_teleop_joystick.sh
+./launch_teleop_keyboard.sh
 ```
 
 Package details:

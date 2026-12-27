@@ -42,7 +42,7 @@ Docker containerization for ROS2 Humble and Gazebo Fortress development environm
 Docker image for Qt 6.12 Android development. Builds apps for an `arm64-v8a` phone with the matching JDK, SDK, NDK, and `adb`. See [Why Qt on Android](qt_android_dev_docker/WHY_QT_ON_ANDROID.md) and the [Qt Android Docker README](qt_android_dev_docker/README.md).
 
 ### 📁 `ros2_arm_docker/`
-Docker image and launch scripts for ROS 2 Humble on the Raspberry Pi.
+Docker image and launch scripts for ROS 2 Humble on the Raspberry Pi. Drive the robot with a game controller or the keyboard. See [`TELEOP.md`](ros2_arm_docker/TELEOP.md).
 
 ### 📁 `ros2_ws/`
 ROS 2 packages, a host build script, and Pi cross-compile scripts. Host builds skip `romi_diff_drive`, which is meant to run on the Pi. See the [ros2_ws README](ros2_ws/README.md).

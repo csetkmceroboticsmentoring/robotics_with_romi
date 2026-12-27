@@ -153,8 +153,8 @@ Create the folder `robotics_with_romi` in the Pi home directory. Copy the ARM bi
 ```bash
 ssh pi@<PI_IP> 'mkdir -p ~/robotics_with_romi'
 scp build_pi/romi_diff_drive/romi_diff_drive pi@<PI_IP>:~/robotics_with_romi/romi_diff_drive
-scp ../ros2_arm_docker/launch_node.sh ../ros2_arm_docker/launch_docker_shell.sh pi@<PI_IP>:~/
-ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/romi_diff_drive ~/launch_node.sh ~/launch_docker_shell.sh'
+scp ../ros2_arm_docker/launch_node.sh ../ros2_arm_docker/launch_docker_shell.sh ../ros2_arm_docker/launch_teleop_joystick.sh ../ros2_arm_docker/launch_teleop_keyboard.sh pi@<PI_IP>:~/
+ssh pi@<PI_IP> 'chmod +x ~/robotics_with_romi/romi_diff_drive ~/launch_node.sh ~/launch_docker_shell.sh ~/launch_teleop_joystick.sh ~/launch_teleop_keyboard.sh'
 ```
 
 ## Run
@@ -181,6 +181,16 @@ Override I2C settings if needed:
 ```
 
 `launch_node.sh` passes `/dev/i2c-1` into the container and adds the host `i2c` group, so the node can open the bus as a non-root user. Copy the script again after updating `launch_node.sh`.
+
+To drive with a game controller or the keyboard, start one teleop script. Each script launches `romi_diff_drive` together with the matching teleop nodes:
+
+```bash
+cd ~
+./launch_teleop_joystick.sh
+./launch_teleop_keyboard.sh
+```
+
+Joystick and keyboard setup, controls, and checks are in [`../../ros2_arm_docker/TELEOP.md`](../../ros2_arm_docker/TELEOP.md).
 
 ## Example commands
 

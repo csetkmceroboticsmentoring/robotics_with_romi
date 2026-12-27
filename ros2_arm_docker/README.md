@@ -24,9 +24,10 @@ ros2_arm_docker/
   extract_sysroot.sh              Export the image filesystem as a sysroot
   launch_docker_shell.sh          Start the container on the Pi
   launch_node.sh                  Run one node binary on the Pi
-  launch_teleop.sh                Start joystick teleop on the Pi
+  launch_teleop_joystick.sh       Start joystick teleop on the Pi
+  launch_teleop_keyboard.sh       Start keyboard teleop on the Pi
   docker_entrypoint.sh            Source ROS 2 and set ROS_DOMAIN_ID
-  TELEOP.md                       Joystick setup and daily teleop steps
+  TELEOP.md                       Joystick and keyboard teleop steps
 ```
 
 The ROS 2 packages and cross-compile scripts live in [`../ros2_ws/`](../ros2_ws/). See the [ros2_ws README](../ros2_ws/README.md).
@@ -83,8 +84,8 @@ From the host, copy the launch scripts to the Pi home directory, then start the 
 
 ```bash
 ssh pi@<PI_IP> 'mkdir -p ~/robotics_with_romi'
-scp launch_docker_shell.sh launch_node.sh launch_teleop.sh pi@<PI_IP>:~/
-ssh pi@<PI_IP> 'chmod +x ~/launch_docker_shell.sh ~/launch_node.sh ~/launch_teleop.sh'
+scp launch_docker_shell.sh launch_node.sh launch_teleop_joystick.sh launch_teleop_keyboard.sh pi@<PI_IP>:~/
+ssh pi@<PI_IP> 'chmod +x ~/launch_docker_shell.sh ~/launch_node.sh ~/launch_teleop_joystick.sh ~/launch_teleop_keyboard.sh'
 ```
 
 On the Pi:
@@ -94,6 +95,16 @@ cd ~
 ./launch_docker_shell.sh
 ROS_DOMAIN_ID=7 ./launch_docker_shell.sh
 ```
+
+To drive the Romi, start one of the teleop scripts instead of a plain container shell:
+
+```bash
+cd ~
+./launch_teleop_joystick.sh
+./launch_teleop_keyboard.sh
+```
+
+Joystick teleop needs a connected controller. Keyboard teleop needs an interactive terminal. Setup, controls, and checks are in [`TELEOP.md`](TELEOP.md).
 
 ## Extract and use the ROS 2 sysroot
 
@@ -200,4 +211,6 @@ ros2 topic echo /test_chatter
 | `IMAGE_NAME` | `ros2_arm:humble` | build, extract, run |
 | `SYSROOT_DIR` | `$HOME/sysroot_ros2` | extract, cross-compile |
 | `ROS_DOMAIN_ID` | `42` | container runtime |
-| `WORKSPACE` | `$HOME/robotics_with_romi` | `launch_docker_shell.sh` mount to `/ros2_ws` |
+| `WORKSPACE` | `$HOME/robotics_with_romi` | launch scripts mount to `/ros2_ws` |
+| `LINEAR_SCALE` | `0.25` | joystick and keyboard teleop |
+| `ANGULAR_SCALE` | `1.5` | joystick and keyboard teleop |
